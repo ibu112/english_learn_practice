@@ -1,0 +1,2535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Mastery — The Trail &amp; The Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..700,0..1" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#1A1917',
+            cardstock: '#24221F',
+            cardstockDeep: '#1E1C19',
+            paper: '#F2E9D5',
+            paperAged: '#E5DAC1',
+            parchment: '#DDD2B9',
+            kraft: '#7B644A',
+            ochre: '#EBB019',
+            ochreTape: '#E5C663',
+            sage: '#2F9E66',
+            vermilion: '#D44836',
+            ink: '#1E1B17',
+            stoneMuted: '#A89F91',
+            goldLine: '#8C7C5B'
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Fraunces', 'serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-charcoal: #1B1A18;
+      --paper-top: #F5EEDB;
+      --paper-bot: #E9DEC5;
+      --ochre: #EBB019;
+      --tape: #E5C663;
+      --ink: #1F1C18;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg-charcoal);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(235, 176, 25, 0.045) 0%, transparent 58%),
+        radial-gradient(circle at 18% 82%, rgba(255, 245, 220, 0.025) 0%, transparent 45%),
+        radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+      color: #EFE6D2;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .view-screen {
+      display: none;
+      position: relative;
+      z-index: 2;
+    }
+    .view-screen.active { display: flex; }
+
+    /* =====================================================
+       TOP BAR CARDSTOCK CHIPS (Locked 38px uniform height)
+       ===================================================== */
+    .bar-chip {
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0 0.85rem;
+      background: linear-gradient(180deg, #272522 0%, #1F1D1A 100%);
+      border: 1px solid rgba(196, 177, 134, 0.34);
+      border-radius: 3px;
+      color: #DFD1B2;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 248, 230, 0.07);
+      transition: border-color 0.16s ease, color 0.16s ease, transform 0.14s ease, background 0.16s ease;
+      white-space: nowrap;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+    .bar-chip.bar-static { cursor: default; }
+    .bar-chip:hover:not(.bar-static):not(:disabled) {
+      border-color: #EBB019;
+      color: #F6CA4E;
+      transform: translateY(-1px);
+    }
+    .bar-chip-highlight {
+      border: 1.5px solid #EBB019;
+      color: #F5C33B;
+      background: linear-gradient(180deg, #2D281D 0%, #221E17 100%);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(235, 176, 25, 0.12), inset 0 1px 0 rgba(255, 224, 130, 0.14);
+    }
+    .bar-chip-highlight:hover:not(:disabled) {
+      background: linear-gradient(180deg, #352E1F 0%, #272219 100%);
+      color: #FFD45A;
+    }
+
+    /* =====================================================
+       HEARTS — LIT LAMP vs EXTINGUISHED ("LIGHT OFF")
+       ===================================================== */
+    .heart-lamp {
+      width: 17px;
+      height: 17px;
+      transition: transform 0.25s ease, filter 0.35s ease, opacity 0.35s ease;
+    }
+    .heart-lamp.lit {
+      color: #E54B3C;
+      filter: drop-shadow(0 0 5px rgba(229, 75, 60, 0.65));
+      opacity: 1;
+    }
+    .heart-lamp.lit .heart-glint { opacity: 0.55; }
+    .heart-lamp.off {
+      color: #2E2A26;
+      filter: none;
+      opacity: 0.85;
+    }
+    .heart-lamp.off .heart-outline {
+      stroke: #4D463E;
+      stroke-width: 1.4;
+    }
+    .heart-lamp.off .heart-glint { opacity: 0; }
+
+    @keyframes bulbOff {
+      0%   { transform: scale(1.18); color: #FF7868; filter: drop-shadow(0 0 10px rgba(255,120,104,0.9)); }
+      28%  { transform: scale(0.95); color: #3A342F; filter: none; }
+      45%  { transform: scale(1.03); color: #C64538; filter: drop-shadow(0 0 4px rgba(198,69,56,0.5)); }
+      100% { transform: scale(0.96); color: #2E2A26; filter: none; }
+    }
+    .heart-lamp.just-lost {
+      animation: bulbOff 0.48s ease-out forwards;
+    }
+
+    /* =====================================================
+       ARCHIVAL QUESTION PAPER SHEET
+       ===================================================== */
+    .paper-drop {
+      filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.65)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+    }
+    .paper-sheet {
+      position: relative;
+      background: linear-gradient(180deg, var(--paper-top) 0%, #EFE5CE 52%, var(--paper-bot) 100%);
+      color: var(--ink);
+      clip-path: polygon(
+        0.2% 0.5%, 18% 0.1%, 41% 0.4%, 67% 0%, 89% 0.35%, 99.8% 0.2%,
+        99.9% 28%, 99.6% 58%, 100% 85%, 99.7% 99.5%,
+        82% 99.9%, 56% 99.5%, 27% 100%, 4% 99.6%, 0.1% 99.3%,
+        0% 72%, 0.3% 38%
+      );
+      box-shadow: inset 0 0 42px rgba(133, 105, 58, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    .paper-sheet::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.075;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+    }
+
+    .stamp-badge {
+      display: inline-block;
+      background: linear-gradient(180deg, #E8CC6D 0%, #DFBE54 100%);
+      color: #211D15;
+      padding: 4px 11px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transform: rotate(-1.6deg);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18), inset 0 0 0 1.5px rgba(33, 29, 21, 0.55), inset 0 0 0 3px rgba(232, 204, 109, 0.9);
+      border-radius: 1px;
+    }
+
+    .tape-wrap {
+      display: inline-block;
+      position: relative;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.18));
+    }
+    .tape-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: linear-gradient(180deg, #EBD06E 0%, #DFBC4E 100%);
+      color: #231E15;
+      padding: 0.55rem 1.35rem 0.55rem 1.45rem;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transform: rotate(-0.6deg);
+      clip-path: polygon(
+        2% 3%, 98% 0%, 99.5% 18%, 97.8% 36%, 99.8% 55%, 98.2% 76%, 99.4% 96%,
+        1.5% 100%, 0% 80%, 1.8% 60%, 0.2% 38%, 1.6% 20%
+      );
+    }
+
+    /* =====================================================
+       FOUR TORN-PAPER OPTION STRIPS (Matches Image 1)
+       ===================================================== */
+    .opt-drop {
+      position: relative;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.52));
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.18s ease, opacity 0.22s ease;
+    }
+    .opt-drop:hover:not(.opt-locked) {
+      transform: translateY(-2.5px) scale(1.008);
+      filter: drop-shadow(0 13px 20px rgba(0, 0, 0, 0.65));
+    }
+    .opt-drop.is-correct {
+      filter: drop-shadow(0 0 14px rgba(47, 158, 102, 0.75));
+      transform: translateY(-1px);
+    }
+    .opt-drop.is-wrong {
+      filter: drop-shadow(0 0 14px rgba(212, 72, 54, 0.75));
+      animation: wrongShake 0.34s ease;
+    }
+    .opt-drop.is-dimmed {
+      opacity: 0.42;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4)) saturate(0.65);
+    }
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      65% { transform: translateX(4px); }
+    }
+
+    .opt-strip {
+      width: 100%;
+      min-height: 58px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 1.25rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.3;
+      cursor: pointer;
+      border: 0;
+      overflow: hidden;
+    }
+    .opt-strip:disabled { cursor: default; }
+    .opt-strip::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.085;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+    }
+
+    .strip-a {
+      background: linear-gradient(180deg, #F6B900 0%, #E7A100 100%);
+      color: #18140E;
+      transform: rotate(-0.45deg);
+      clip-path: polygon(
+        0.4% 6%, 18% 1%, 48% 3%, 78% 0%, 98.8% 2%,
+        99.7% 28%, 98.9% 56%, 100% 88%, 99% 97%,
+        70% 99%, 34% 97.5%, 0.6% 100%, 0% 62%, 0.7% 30%
+      );
+    }
+
+    .strip-b {
+      background: linear-gradient(180deg, #24221F 0%, #1B1917 100%);
+      color: #F2E9D5;
+      transform: rotate(0.3deg);
+      box-shadow: inset 0 -2px 0 rgba(235, 176, 25, 0.35), inset -2px 0 0 rgba(235, 176, 25, 0.45), inset 0 1px 0 rgba(255, 248, 225, 0.1);
+      clip-path: polygon(
+        0.3% 2%, 30% 0%, 66% 2.5%, 99.5% 1%,
+        99.9% 35%, 99.1% 68%, 99.7% 97%,
+        72% 99.5%, 35% 97%, 0.4% 99%, 0% 52%
+      );
+    }
+
+    .strip-c {
+      background: linear-gradient(92deg, #25221E 0%, #25221E 34%, #6D5841 34.4%, #866E53 68%, #6D5841 100%);
+      color: #F7F1E2;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      transform: rotate(-0.25deg);
+      box-shadow: inset 0 1px 0 rgba(255, 245, 220, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+      clip-path: polygon(
+        0.5% 3%, 28% 0.5%, 64% 2%, 99.4% 0%,
+        100% 42%, 99.3% 76%, 99.8% 98%,
+        65% 99%, 25% 97.5%, 0.2% 99.5%, 0.8% 48%
+      );
+    }
+
+    .strip-d {
+      background: linear-gradient(180deg, #E2D8C2 0%, #CFC3A8 100%);
+      color: #1D1914;
+      transform: rotate(0.4deg);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      clip-path: polygon(
+        0.6% 2%, 34% 0%, 71% 2.5%, 99.3% 1%,
+        99.9% 30%, 99.2% 65%, 99.6% 98%,
+        62% 100%, 28% 98%, 0.3% 99.4%, 0% 46%
+      );
+    }
+
+    .opt-seal {
+      margin-left: auto;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    /* =====================================================
+       SETTINGS DIFFICULTY BUTTONS (High-Contrast States)
+       ===================================================== */
+    .diff-btn {
+      padding: 0.8rem 0.5rem;
+      border-radius: 5px;
+      background: #1B1917;
+      border: 1.5px solid rgba(196, 177, 134, 0.24);
+      color: #D7CCBA;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    .diff-btn:hover {
+      border-color: rgba(235, 176, 25, 0.55);
+      color: #F4ECDC;
+    }
+    .diff-btn .diff-sub {
+      display: block;
+      margin-top: 3px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      opacity: 0.82;
+      text-transform: none;
+    }
+    .diff-btn.active-easy {
+      background: #237A4E;
+      border-color: #46C284;
+      color: #FAF6EE;
+      box-shadow: 0 4px 14px rgba(35, 122, 78, 0.45);
+    }
+    .diff-btn.active-medium {
+      background: #EBB019;
+      border-color: #FFD55E;
+      color: #191612;
+      box-shadow: 0 4px 14px rgba(235, 176, 25, 0.4);
+    }
+    .diff-btn.active-hard {
+      background: #C43B2B;
+      border-color: #F07364;
+      color: #FFF9F2;
+      box-shadow: 0 4px 14px rgba(196, 59, 43, 0.5);
+    }
+
+    .cardstock-panel {
+      background: linear-gradient(180deg, #262420 0%, #1F1D1A 100%);
+      border: 1px solid rgba(196, 177, 134, 0.24);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 248, 230, 0.06);
+    }
+    .modal-scrim {
+      background: rgba(12, 11, 9, 0.8);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(235, 176, 25, 0.7); }
+      50% { box-shadow: 0 0 0 6px rgba(235, 176, 25, 0); }
+    }
+    .pulse-cta { animation: pulseBorder 1.5s ease-in-out 3; }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #171614; }
+    ::-webkit-scrollbar-thumb { background: #4A4339; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #6A6051; }
+  </style>
+</head>
+
+<body class="font-sans min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] hidden px-5 py-2.5 rounded bg-ochre text-ink font-extrabold text-xs uppercase tracking-wider shadow-2xl border border-black/25 text-center max-w-[90vw]"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. GATEWAY SCREEN — ARCHIVAL EDITORIAL COVER                          -->
+  <!-- ===================================================================== -->
+  <section id="gateway-screen" class="view-screen active min-h-screen w-full flex-col">
+    <header class="w-full border-b border-goldLine/20 px-6 py-4 flex items-center justify-between max-w-6xl mx-auto">
+      <div class="flex items-center gap-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-ochre shadow-[0_0_8px_rgba(235,176,25,0.6)]"></span>
+        <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-stoneMuted">English Mastery • Archival Edition</span>
+      </div>
+      <div id="gateway-progress-pill" class="font-mono text-[11px] text-ochre/90 tracking-wider"></div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-5 py-10 md:py-14 flex flex-col justify-center">
+      <div class="text-center max-w-2xl mx-auto mb-10 md:mb-12">
+        <p class="font-mono text-[11px] uppercase tracking-[0.28em] text-ochre mb-3">Learn Deeply • Drill Relentlessly</p>
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-black text-paper tracking-tight leading-[1.05]">
+          Two Paths to Fluency.
+        </h1>
+        <p class="mt-4 text-sm sm:text-base text-stoneMuted leading-relaxed">
+          Study grammar rules with clarity on <strong class="text-paper">The Trail</strong>, then stress-test your instincts under pressure inside <strong class="text-paper">The Arena</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+        <!-- Left Dossier: The Trail -->
+        <div class="cardstock-panel rounded p-7 md:p-9 flex flex-col justify-between relative overflow-hidden group hover:border-ochre/60 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-6">
+              <span class="stamp-badge">Curriculum • 35 Topics</span>
+              <span class="font-mono text-[11px] text-stoneMuted uppercase tracking-widest">01 / Study</span>
+            </div>
+            <h2 class="font-serif text-4xl font-black text-paper mb-3">The Trail</h2>
+            <p class="text-sm text-stoneMuted leading-relaxed mb-6">
+              Climb an 8-tier visual grammar pyramid from foundational parts of speech to conditionals, passive voice, and phrasal verbs — complete with interactive drills, AI custom paths, and live Peer-to-Peer speaking rooms.
+            </p>
+            <div class="grid grid-cols-2 gap-2.5 text-xs text-paper/80 mb-8">
+              <div class="px-3 py-2 rounded bg-charcoal/80 border border-goldLine/20 flex items-center gap-2">
+                <span class="material-symbols-outlined text-ochre text-base">menu_book</span> 35 Offline Lessons
+              </div>
+              <div class="px-3 py-2 rounded bg-charcoal/80 border border-goldLine/20 flex items-center gap-2">
+                <span class="material-symbols-outlined text-ochre text-base">videocam</span> Live P2P Speaking
+              </div>
+            </div>
+          </div>
+          <button onclick="showView('learn')" class="w-full py-3.5 px-6 rounded-[3px] bg-ochre text-ink font-extrabold uppercase tracking-wider text-xs inline-flex items-center justify-center gap-2 hover:brightness-105 transition shadow-lg">
+            <span class="material-symbols-outlined text-lg">explore</span> Enter The Trail
+          </button>
+        </div>
+
+        <!-- Right Dossier: The Arena -->
+        <div class="paper-drop flex">
+          <div class="paper-sheet rounded-[3px] p-7 md:p-9 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-6">
+                <span id="gateway-bank-badge" class="stamp-badge">Loading Bank...</span>
+                <span class="font-mono text-[11px] text-ink/55 uppercase tracking-widest font-bold">02 / Practice</span>
+              </div>
+              <h2 class="font-serif text-4xl font-black text-ink mb-3">The Arena</h2>
+              <p class="text-sm text-ink/75 leading-relaxed mb-6">
+                Build speed and accuracy with cross-session Smart-Shuffle, Easy / Medium / Hard rulesets, instant rule explanations, topic analytics, and targeted mistake-recovery loops.
+              </p>
+              <div class="grid grid-cols-2 gap-2.5 text-xs text-ink/85 font-semibold mb-8">
+                <div class="px-3 py-2 rounded bg-black/[0.06] border border-black/10 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-ink text-base">shuffle</span> Smart-Shuffle
+                </div>
+                <div class="px-3 py-2 rounded bg-black/[0.06] border border-black/10 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-ink text-base">replay</span> Mistake Recovery
+                </div>
+              </div>
+            </div>
+            <button onclick="showView('test')" class="w-full py-3.5 px-6 rounded-[3px] bg-ink text-paper font-extrabold uppercase tracking-wider text-xs inline-flex items-center justify-center gap-2 hover:bg-[#2E2923] transition shadow-lg">
+              <span class="material-symbols-outlined text-lg text-ochre">bolt</span> Enter The Arena
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. THE TRAIL — 35-TOPIC PYRAMID CURRICULUM                            -->
+  <!-- ===================================================================== -->
+  <section id="learn-screen" class="view-screen flex-col min-h-screen w-full">
+    <header class="sticky top-0 z-30 bg-charcoal/95 backdrop-blur-md border-b border-goldLine/20 px-4 md:px-8 py-3">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="showView('gateway')" class="bar-chip">
+            <span class="material-symbols-outlined text-[16px]">arrow_back</span> Back
+          </button>
+          <div>
+            <h1 class="font-serif text-lg sm:text-xl font-black text-paper leading-tight">The Grammar Trail</h1>
+            <p id="trail-mastery-sub" class="font-mono text-[11px] text-stoneMuted">0 / 35 Topics Mastered</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="openSpeakingPage()" class="bar-chip bar-chip-highlight">
+            <span class="material-symbols-outlined text-[16px]">videocam</span>
+            <span class="hidden sm:inline">Speaking Exchange</span>
+          </button>
+          <button onclick="showView('test')" class="bar-chip">
+            <span class="material-symbols-outlined text-[16px] text-ochre">bolt</span>
+            <span class="hidden sm:inline">Arena</span>
+          </button>
+          <button onclick="toggleApiModal()" class="bar-chip px-2.5" title="Gemini 3.5 Flash-Lite API Settings">
+            <span class="material-symbols-outlined text-[16px]">tune</span>
+            <span id="api-dot" class="w-2 h-2 rounded-full bg-sage hidden"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 md:px-6 py-8 pb-28">
+      <div class="cardstock-panel rounded p-4 sm:p-5 mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        <div class="flex-1">
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="font-bold text-paper uppercase tracking-wider">Curriculum Progress</span>
+            <span id="trail-progress-pct" class="font-mono font-bold text-ochre">0%</span>
+          </div>
+          <div class="w-full h-2 bg-charcoal rounded-full overflow-hidden border border-goldLine/20">
+            <div id="trail-progress-bar" class="h-full bg-ochre transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <p class="text-[11px] text-stoneMuted mt-2">Works offline out of the box. Add an optional <strong class="text-paper/85">Gemini 3.5 Flash-Lite</strong> key in Settings (top right) to unlock live AI coaching &amp; paths.</p>
+        </div>
+        <div class="w-full md:w-72 relative">
+          <span class="material-symbols-outlined text-stoneMuted text-base absolute left-3 top-1/2 -translate-y-1/2">search</span>
+          <input id="trail-search" type="text" placeholder="Filter 35 topics..."
+            oninput="filterTrailSearch(this.value)"
+            class="w-full h-10 pl-9 pr-3 rounded-[3px] bg-charcoal border border-goldLine/30 text-xs text-paper placeholder:text-stoneMuted focus:outline-none focus:border-ochre" />
+        </div>
+      </div>
+
+      <div id="pyramid-rows" class="space-y-6"></div>
+
+      <!-- Custom Learning Path Generator (Offline + Gemini 3.5 Flash-Lite when key set) -->
+      <div class="mt-12 max-w-3xl mx-auto cardstock-panel rounded p-6">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-ochre text-xl">route</span>
+            <h3 class="font-serif text-xl font-bold text-paper">Build a Custom Learning Path</h3>
+          </div>
+          <button onclick="resetDefaultPyramid()" class="text-xs font-mono text-ochre hover:underline">Reset All 35</button>
+        </div>
+        <p class="text-xs text-stoneMuted mb-4">Enter any goal (e.g., "Job interviews", "IELTS Task 2 writing", "Client emails", "Travel speaking"). Uses instant offline curation — or live <strong class="text-paper/80">Gemini 3.5 Flash-Lite</strong> if your key is active.</p>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="ai-prompt-input" type="text" placeholder="e.g. Business English for tech job interviews..."
+            class="flex-1 h-11 px-4 rounded-[3px] bg-charcoal border border-goldLine/30 text-sm text-paper focus:outline-none focus:border-ochre"
+            onkeydown="if(event.key==='Enter')generateCustomPath()" />
+          <button onclick="generateCustomPath()" id="gen-path-btn" class="h-11 px-6 rounded-[3px] bg-ochre text-ink font-extrabold text-xs uppercase tracking-wider hover:brightness-105 transition">
+            Generate Path
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <button onclick="toggleTutor()" class="fixed bottom-6 right-6 z-40 h-12 px-4 rounded-full bg-ochre text-ink font-extrabold text-xs uppercase tracking-wider shadow-[0_10px_25px_rgba(0,0,0,0.6)] flex items-center gap-2 hover:scale-[1.03] transition" title="Open Grammar Coach">
+      <span class="material-symbols-outlined text-xl">school</span>
+      <span class="hidden sm:inline">Grammar Coach</span>
+    </button>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. STANDALONE LESSON PAGE                                             -->
+  <!-- ===================================================================== -->
+  <section id="lesson-screen" class="view-screen flex-col min-h-screen w-full">
+    <header class="sticky top-0 z-30 bg-charcoal/95 backdrop-blur-md border-b border-goldLine/20 px-4 md:px-8 py-3">
+      <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2">
+          <button onclick="closeLessonPage()" class="bar-chip">
+            <span class="material-symbols-outlined text-[16px]">arrow_back</span> Back to Trail
+          </button>
+          <span id="lesson-counter-pill" class="bar-chip bar-static font-mono text-ochre">01 / 35</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="speakCurrentLesson()" id="listen-btn" class="bar-chip">
+            <span class="material-symbols-outlined text-[16px]">volume_up</span>
+            <span id="listen-label">Listen</span>
+          </button>
+          <button onclick="toggleLessonMastered()" id="mastered-btn" class="bar-chip">
+            <span class="material-symbols-outlined text-[16px]">check_circle</span>
+            <span id="mastered-label">Mark Complete</span>
+          </button>
+          <button onclick="drillCurrentLessonInArena()" class="bar-chip bar-chip-highlight">
+            <span class="material-symbols-outlined text-[16px]">bolt</span>
+            <span class="hidden sm:inline">Drill in Arena</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 md:px-6 py-8 pb-24">
+      <div class="paper-drop">
+        <article class="paper-sheet rounded-[3px] p-6 sm:p-9 md:p-11">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <span id="lesson-tier-badge" class="stamp-badge">TIER I • LESSON 01</span>
+            <span class="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-ink/50">GRAMMAR GUIDE</span>
+          </div>
+
+          <h1 id="lesson-title" class="font-serif text-3xl sm:text-4xl md:text-5xl font-black text-ink tracking-tight mb-2"></h1>
+          <p id="lesson-desc" class="text-sm sm:text-base text-ink/70 font-medium mb-7"></p>
+
+          <div id="lesson-tabs" class="flex flex-wrap gap-2 pb-5 mb-6 border-b border-ink/15"></div>
+          <div id="lesson-body" class="text-ink space-y-4 min-h-[150px]"></div>
+
+          <div class="mt-10 pt-7 border-t border-ink/15">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="material-symbols-outlined text-kraft text-lg">auto_awesome</span>
+              <p class="text-xs font-extrabold uppercase tracking-[0.14em] text-kraft">Apply to a Real-World Scenario</p>
+            </div>
+            <p class="text-xs text-ink/65 mb-3">Type any everyday situation to see how this grammar rule works in practice.</p>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input id="scenario-input" type="text" placeholder="e.g., Job interview, Writing a formal email, Ordering coffee..."
+                class="flex-1 h-10 px-3.5 rounded-[3px] bg-white/90 border border-ink/20 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:border-ink"
+                onkeydown="if(event.key==='Enter')runScenario()" />
+              <button onclick="runScenario()" id="scenario-btn" class="h-10 px-5 rounded-[3px] bg-ink text-paper font-extrabold text-xs uppercase tracking-wider hover:bg-[#2E2923] transition">
+                Generate Scenario
+              </button>
+            </div>
+            <div id="scenario-out" class="hidden mt-4 p-4 rounded-[3px] bg-white/85 border border-ink/15 text-ink"></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="mt-6 flex items-center justify-between gap-3">
+        <button onclick="stepLesson(-1)" id="lesson-prev-btn" class="bar-chip">
+          <span class="material-symbols-outlined text-[16px]">west</span> Previous Lesson
+        </button>
+        <button onclick="stepLesson(1)" id="lesson-next-btn" class="bar-chip bar-chip-highlight">
+          Next Lesson <span class="material-symbols-outlined text-[16px]">east</span>
+        </button>
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. STANDALONE SPEAKING EXCHANGE STUDIO (WebRTC)                       -->
+  <!-- ===================================================================== -->
+  <section id="video-screen" class="view-screen flex-col min-h-screen w-full">
+    <header class="sticky top-0 z-30 bg-charcoal/95 backdrop-blur-md border-b border-goldLine/20 px-4 md:px-6 py-3">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="closeSpeakingPage()" class="bar-chip">
+            <span class="material-symbols-outlined text-[16px]">arrow_back</span> Back to Trail
+          </button>
+          <div>
+            <h1 class="font-serif text-lg font-black text-paper leading-tight">Speaking Exchange Studio</h1>
+            <p class="text-[11px] text-stoneMuted">Invite-only P2P • Zero video recording • 18+ or teacher-supervised</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="vc-status" class="bar-chip bar-static font-mono text-ochre">READY</span>
+          <button onclick="copyInviteLink()" class="bar-chip bar-chip-highlight">
+            <span class="material-symbols-outlined text-[16px]">link</span> Copy Invite Link
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="bg-cardstock/90 border-b border-goldLine/20 px-4 md:px-6 py-3">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2.5 text-paper">
+          <span class="stamp-badge !transform-none !py-0.5 !px-2 !text-[10px]">Speaking Prompt</span>
+          <span id="vc-prompt" class="font-medium">"Describe a project or challenge you finished recently using Simple Past."</span>
+        </div>
+        <button onclick="nextSpeakingPrompt()" class="font-mono text-ochre font-bold hover:underline flex items-center gap-1">
+          <span class="material-symbols-outlined text-sm">refresh</span> Next Prompt
+        </button>
+      </div>
+    </div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-8 flex flex-col gap-4">
+        <div class="flex-1 min-h-[340px] lg:min-h-[460px] rounded cardstock-panel overflow-hidden relative flex items-center justify-center">
+          <video id="vc-remote-video" autoplay playsinline class="w-full h-full object-cover hidden"></video>
+          <div id="vc-waiting" class="text-center p-8 max-w-md">
+            <div class="w-16 h-16 rounded-full bg-charcoal border border-goldLine/30 flex items-center justify-center mx-auto mb-4">
+              <span class="material-symbols-outlined text-3xl text-ochre">groups</span>
+            </div>
+            <h2 class="font-serif text-xl font-bold text-paper mb-2">Ready for a Live Practice Partner</h2>
+            <p class="text-xs text-stoneMuted leading-relaxed mb-4">
+              Click <strong class="text-ochre">Copy Invite Link</strong> above to invite a friend, or paste their Room ID below and click Connect.
+            </p>
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-charcoal border border-goldLine/25 font-mono text-xs">
+              <span class="text-stoneMuted">Your Room ID:</span>
+              <span id="vc-my-id" class="text-ochre font-bold select-all">Generating...</span>
+            </div>
+          </div>
+
+          <div class="absolute bottom-4 right-4 w-36 sm:w-44 aspect-[4/3] rounded overflow-hidden border-2 border-ochre/80 bg-black shadow-2xl">
+            <video id="vc-local-video" autoplay playsinline muted class="w-full h-full object-cover -scale-x-100"></video>
+            <div id="vc-cam-off-badge" class="hidden absolute inset-0 bg-charcoal flex items-center justify-center text-[11px] font-mono text-stoneMuted">Camera Off</div>
+          </div>
+        </div>
+
+        <div class="cardstock-panel rounded p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button onclick="toggleMic()" id="vc-mic-btn" class="bar-chip" title="Toggle Microphone">
+              <span id="vc-mic-icon" class="material-symbols-outlined text-[17px]">mic</span>
+              <span class="hidden sm:inline" id="vc-mic-text">Mic On</span>
+            </button>
+            <button onclick="toggleCam()" id="vc-cam-btn" class="bar-chip" title="Toggle Camera">
+              <span id="vc-cam-icon" class="material-symbols-outlined text-[17px]">videocam</span>
+              <span class="hidden sm:inline" id="vc-cam-text">Cam On</span>
+            </button>
+          </div>
+
+          <div class="flex flex-1 min-w-[240px] max-w-md items-center gap-2">
+            <input id="vc-room-id" type="text" placeholder="Paste Partner Room ID..."
+              class="flex-1 h-[38px] px-3.5 rounded-[3px] bg-charcoal border border-goldLine/30 text-xs font-mono text-paper focus:outline-none focus:border-ochre" />
+            <button onclick="connectVideoChat()" id="vc-connect-btn" class="h-[38px] px-4 rounded-[3px] bg-ochre text-ink font-extrabold text-xs uppercase tracking-wider hover:brightness-105">Connect</button>
+            <button onclick="disconnectVideoChat()" class="h-[38px] px-3 rounded-[3px] bg-vermilion/20 border border-vermilion/50 text-[#FF8C7E] font-bold text-xs uppercase hover:bg-vermilion/30">End</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 cardstock-panel rounded flex flex-col min-h-[280px] lg:min-h-[460px] overflow-hidden">
+        <div class="px-4 py-3 border-b border-goldLine/20 bg-charcoal/80 flex items-center justify-between gap-2">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-ochre">Live Notes &amp; Chat</span>
+          <span class="text-[10px] text-stoneMuted">Invite-only P2P • Zero recording</span>
+        </div>
+        <div id="vc-chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 text-xs">
+          <div class="p-2.5 rounded bg-charcoal/80 border border-goldLine/15 text-stoneMuted">
+            Invite-only P2P • Zero video recording • 18+ or teacher-supervised. Share vocab &amp; grammar notes here during your call.
+          </div>
+        </div>
+        <div class="p-3 border-t border-goldLine/20 bg-charcoal/70 flex gap-2">
+          <input id="vc-chat-input" type="text" placeholder="Type message or vocab note..."
+            class="flex-1 h-9 px-3 rounded-[3px] bg-cardstock border border-goldLine/25 text-xs text-paper focus:outline-none focus:border-ochre"
+            onkeydown="if(event.key==='Enter')sendVCMessage()" />
+          <button onclick="sendVCMessage()" class="h-9 px-3.5 rounded-[3px] bg-ochre text-ink font-extrabold text-xs uppercase">Send</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. THE ARENA — ARCHIVAL TORN-PAPER QUIZ UI                            -->
+  <!-- ===================================================================== -->
+  <section id="test-screen" class="view-screen flex-col min-h-screen w-full">
+    <div class="w-full h-[3px] bg-black/50 overflow-hidden">
+      <div id="progress-bar" class="h-full bg-ochre transition-all duration-300 shadow-[0_0_8px_rgba(235,176,25,0.65)]" style="width: 0%;"></div>
+    </div>
+
+    <header class="max-w-5xl w-full mx-auto px-4 pt-5 pb-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="leaveArena()" class="bar-chip">
+          <span class="material-symbols-outlined text-[15px]">arrow_back</span> Back
+        </button>
+        <button onclick="openSettings()" class="bar-chip">
+          <span class="material-symbols-outlined text-[15px]">settings</span> Settings
+        </button>
+
+        <div class="relative" id="topic-menu-container">
+          <button onclick="toggleTopicDropdown()" id="topic-btn" class="bar-chip">
+            <span class="material-symbols-outlined text-[15px]">grid_view</span>
+            <span id="selected-topics-label" class="max-w-[115px] truncate">All Topics</span>
+            <span class="material-symbols-outlined text-[15px]">expand_more</span>
+          </button>
+
+          <div id="topic-dropdown" class="hidden absolute left-0 z-50 mt-2 w-72 cardstock-panel rounded overflow-hidden">
+            <div class="p-2.5 border-b border-goldLine/20 bg-charcoal/80 space-y-2">
+              <input id="topic-search-input" type="text" placeholder="Search topics..."
+                oninput="renderTopics(this.value)"
+                class="w-full h-8 px-2.5 rounded-[3px] bg-cardstock border border-goldLine/25 text-xs text-paper focus:outline-none focus:border-ochre" />
+              <div class="flex gap-2">
+                <button onclick="selectAllTopics()" class="flex-1 py-1 text-[11px] font-bold uppercase tracking-wider text-ochre bg-ochre/10 border border-ochre/30 rounded-[3px] hover:bg-ochre/20">Select All</button>
+                <button onclick="clearAllTopics()" class="flex-1 py-1 text-[11px] font-bold uppercase tracking-wider text-[#F28274] bg-vermilion/15 border border-vermilion/30 rounded-[3px] hover:bg-vermilion/25">Clear</button>
+              </div>
+            </div>
+            <div id="topic-options" class="p-2 max-h-56 overflow-y-auto space-y-0.5"></div>
+            <div class="p-2.5 border-t border-goldLine/20 bg-charcoal">
+              <p id="topic-count" class="text-[11px] font-mono text-stoneMuted text-center mb-2 leading-snug"></p>
+              <button onclick="applyTopicFilter()" class="w-full py-2 rounded-[3px] bg-ochre text-ink font-extrabold text-xs uppercase tracking-wider hover:brightness-105">Apply Filter</button>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="shuffleQuestion()" class="bar-chip bar-chip-highlight" title="Smart-Shuffle remaining unanswered questions">
+          <span class="material-symbols-outlined text-[15px]">shuffle</span> Shuffle
+        </button>
+        <button onclick="restartCurrentSet()" class="bar-chip" title="Restart this exact question set from Question 01">
+          <span class="material-symbols-outlined text-[15px]">history</span> Restart Set
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 ml-auto">
+        <div id="timer-box" class="hidden bar-chip bar-static font-mono text-ochre !text-[12.5px]">05:00</div>
+
+        <div class="bar-chip bar-static font-mono !text-[11.5px] !tracking-normal gap-2">
+          <span><strong class="text-ochre">Q:</strong> <span id="progress-display">1/12</span></span>
+          <span class="text-goldLine/35">|</span>
+          <span class="text-[#4CC38A] font-bold">✓ <span id="correct-display">0</span></span>
+          <span class="text-goldLine/35">|</span>
+          <span class="text-[#F06D5E] font-bold">✗ <span id="wrong-display">0</span></span>
+        </div>
+
+        <div id="lives-box" class="bar-chip bar-static !px-3 gap-1.5" title="Remaining Lives">
+          <svg class="heart-lamp lit" viewBox="0 0 24 24" aria-label="Life 1">
+            <path class="heart-outline" fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            <path class="heart-glint" fill="#FFF4E8" d="M6.8 6.4c.7-.8 1.9-1.1 2.9-.7-.9.6-1.6 1.4-2 2.5-.5-.6-.9-1.1-.9-1.8z"/>
+          </svg>
+          <svg class="heart-lamp lit" viewBox="0 0 24 24" aria-label="Life 2">
+            <path class="heart-outline" fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            <path class="heart-glint" fill="#FFF4E8" d="M6.8 6.4c.7-.8 1.9-1.1 2.9-.7-.9.6-1.6 1.4-2 2.5-.5-.6-.9-1.1-.9-1.8z"/>
+          </svg>
+          <svg class="heart-lamp lit" viewBox="0 0 24 24" aria-label="Life 3">
+            <path class="heart-outline" fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            <path class="heart-glint" fill="#FFF4E8" d="M6.8 6.4c.7-.8 1.9-1.1 2.9-.7-.9.6-1.6 1.4-2 2.5-.5-.6-.9-1.1-.9-1.8z"/>
+          </svg>
+          <span id="infinite-lives" class="hidden font-mono font-bold text-[#4CC38A] text-base leading-none px-1.5" title="Infinite Lives (Easy Mode)">∞</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 pt-4 pb-24 flex flex-col justify-center">
+      <div id="mistake-mode-banner" class="hidden mb-4 px-4 py-2.5 rounded-[3px] bg-vermilion/15 border border-vermilion/45 text-xs font-bold text-paper flex items-center justify-between">
+        <span class="flex items-center gap-2"><span class="material-symbols-outlined text-base text-[#FF8B7D]">target</span> Mistake Recovery Drill — Lock in the rules you missed!</span>
+        <button onclick="initGame()" class="underline text-ochre font-mono">Return to Full Quiz</button>
+      </div>
+
+      <div class="paper-drop mb-7">
+        <div class="paper-sheet rounded-[2px] px-7 py-7 sm:px-10 sm:py-9 md:px-12 md:py-10">
+          <div class="flex items-center justify-between gap-2 mb-7">
+            <span id="question-number" class="stamp-badge">QUESTION 01</span>
+            <span class="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-ink/50">GRAMMAR CHALLENGE</span>
+          </div>
+
+          <h2 id="question-text" class="text-[22px] sm:text-[27px] md:text-[31px] font-extrabold text-ink leading-[1.34] tracking-[-0.015em] mb-7">
+            Loading question...
+          </h2>
+
+          <div class="tape-wrap">
+            <svg class="w-5 h-6 text-[#1E1A14] absolute -top-2.5 left-2.5 z-10 pointer-events-none" viewBox="0 0 24 28" fill="currentColor">
+              <path d="M13.5 1L3 15.5h7.2L8.8 27 21 11.5h-7.5L13.5 1z"/>
+            </svg>
+            <div class="tape-strip pl-8">
+              <span id="question-category">CATEGORY</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5"></div>
+      <div id="inline-feedback" class="hidden mt-5 p-4 rounded-[3px] border text-sm leading-relaxed"></div>
+    </main>
+
+    <footer class="fixed bottom-0 left-0 right-0 z-30 bg-charcoal/95 backdrop-blur-md border-t border-goldLine/20">
+      <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <button onclick="previousQuestion()" id="prev-btn" class="bar-chip">
+          <span class="material-symbols-outlined text-[16px]">west</span> Prev
+        </button>
+        <span class="hidden sm:inline text-[11px] text-stoneMuted font-mono tracking-wide">Keys: A–D to answer • Enter / → for Next</span>
+        <button onclick="nextQuestion()" id="next-btn" class="h-[38px] px-5 rounded-[3px] bg-ochre text-ink font-extrabold text-xs uppercase tracking-wider inline-flex items-center gap-1.5 hover:brightness-105 transition shadow-md">
+          <span id="next-btn-label">Next</span> <span class="material-symbols-outlined text-[16px]">east</span>
+        </button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS & OVERLAYS                                                     -->
+  <!-- ===================================================================== -->
+
+  <!-- GRAMMAR COACH SLIDE-OVER DRAWER (Accessible from Trail & Arena!) -->
+  <div id="tutor-overlay" class="hidden fixed inset-0 z-[90] modal-scrim justify-end" onclick="if(event.target===this)toggleTutor()">
+    <aside class="w-full max-w-md h-full cardstock-panel border-l border-goldLine/35 flex flex-col shadow-2xl">
+      <div class="px-5 py-4 bg-charcoal border-b border-goldLine/25 flex justify-between items-center">
+        <div>
+          <p class="font-serif text-lg font-bold text-ochre leading-tight">Grammar Coach</p>
+          <p id="tutor-mode-sub" class="text-[11px] text-stoneMuted">Offline Coach • Add Gemini 3.5 Flash-Lite key in Settings for live AI</p>
+        </div>
+        <button onclick="toggleTutor()" class="bar-chip px-2.5"><span class="material-symbols-outlined text-base">close</span></button>
+      </div>
+      <div id="tutor-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm">
+        <div class="p-3.5 rounded bg-charcoal border border-goldLine/20 text-paper/90 leading-relaxed">
+          Hi! Ask me about any English grammar rule — articles, tenses, conditionals, causatives, or prepositions — or click <em>"Ask Grammar Coach"</em> on any Arena mistake.
+        </div>
+      </div>
+      <div class="p-4 border-t border-goldLine/20 flex gap-2 bg-charcoal">
+        <input id="tutor-input" type="text" placeholder="Type a grammar question..."
+          class="flex-1 h-10 px-3.5 rounded-[3px] bg-cardstock border border-goldLine/30 text-xs text-paper focus:outline-none focus:border-ochre"
+          onkeydown="if(event.key==='Enter')sendTutorMessage()" />
+        <button onclick="sendTutorMessage()" class="h-10 px-4 rounded-[3px] bg-ochre text-ink font-extrabold text-xs uppercase">Ask</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ARENA SETTINGS MODAL -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-[100] modal-scrim items-center justify-center p-4" onclick="if(event.target===this)closeSettings()">
+    <div class="cardstock-panel rounded max-w-md w-full p-6 sm:p-7 space-y-5">
+      <div class="flex items-center justify-between border-b border-goldLine/20 pb-3.5">
+        <div>
+          <h3 class="font-serif text-2xl font-bold text-paper leading-tight">Arena Settings</h3>
+          <p class="text-[11px] text-stoneMuted mt-0.5">Customize session length, difficulty &amp; Smart-Shuffle</p>
+        </div>
+        <button type="button" onclick="closeSettings()" class="bar-chip px-2.5"><span class="material-symbols-outlined text-base">close</span></button>
+      </div>
+
+      <!-- Question Count -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <label for="q-count-input" class="text-[11px] font-bold uppercase tracking-wider text-stoneMuted">Total Questions</label>
+          <span id="settings-bank-max" class="font-mono text-[11px] text-ochre"></span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="adjustQuestionCount(-5)" class="bar-chip w-12">-5</button>
+          <input id="q-count-input" type="number" min="1" value="30"
+            oninput="updateSettingsCountHint()"
+            class="flex-1 h-[38px] bg-charcoal border border-goldLine/35 text-center font-mono text-lg font-bold rounded-[3px] text-paper focus:outline-none focus:border-ochre" />
+          <button type="button" onclick="adjustQuestionCount(5)" class="bar-chip w-12">+5</button>
+        </div>
+
+        <div class="grid grid-cols-5 gap-1.5 mt-2.5">
+          <button type="button" onclick="setQuestionPreset(10)" class="py-1.5 rounded-[3px] bg-charcoal border border-goldLine/25 font-mono text-[11px] font-bold text-paper/80 hover:border-ochre hover:text-ochre transition">10</button>
+          <button type="button" onclick="setQuestionPreset(20)" class="py-1.5 rounded-[3px] bg-charcoal border border-goldLine/25 font-mono text-[11px] font-bold text-paper/80 hover:border-ochre hover:text-ochre transition">20</button>
+          <button type="button" onclick="setQuestionPreset(30)" class="py-1.5 rounded-[3px] bg-charcoal border border-goldLine/25 font-mono text-[11px] font-bold text-paper/80 hover:border-ochre hover:text-ochre transition">30</button>
+          <button type="button" onclick="setQuestionPreset(50)" class="py-1.5 rounded-[3px] bg-charcoal border border-goldLine/25 font-mono text-[11px] font-bold text-paper/80 hover:border-ochre hover:text-ochre transition">50</button>
+          <button type="button" onclick="setQuestionPreset('all')" class="py-1.5 rounded-[3px] bg-charcoal border border-goldLine/25 font-mono text-[11px] font-bold text-ochre hover:border-ochre transition">All</button>
+        </div>
+
+        <p id="settings-count-hint" class="mt-2.5 text-[11px] leading-relaxed"></p>
+      </div>
+
+      <!-- Difficulty Selector -->
+      <div>
+        <label class="text-[11px] font-bold uppercase tracking-wider text-stoneMuted block mb-2.5">Difficulty Ruleset</label>
+        <div class="grid grid-cols-3 gap-2.5">
+          <button type="button" onclick="selectDraftDifficulty('easy')" id="mode-easy" class="diff-btn">
+            Easy
+            <span class="diff-sub">∞ Lives</span>
+          </button>
+          <button type="button" onclick="selectDraftDifficulty('medium')" id="mode-medium" class="diff-btn">
+            Medium
+            <span class="diff-sub">3 Lives</span>
+          </button>
+          <button type="button" onclick="selectDraftDifficulty('hard')" id="mode-hard" class="diff-btn">
+            Hard
+            <span class="diff-sub">5m + 3 Lives</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cross-Session Smart-Shuffle History -->
+      <div class="px-3.5 py-2.5 rounded bg-charcoal/80 border border-goldLine/20 flex items-center justify-between gap-2 text-[11px]">
+        <div>
+          <span class="font-bold text-paper/90 block">Cross-Session Smart-Shuffle</span>
+          <span id="settings-seen-status" class="font-mono text-stoneMuted">0 seen across sessions</span>
+        </div>
+        <button type="button" onclick="resetSeenHistory()" class="font-mono text-ochre font-bold hover:underline shrink-0">Reset History</button>
+      </div>
+
+      <div class="flex gap-3 pt-1">
+        <button type="button" onclick="closeSettings()" class="flex-1 h-10 rounded-[3px] border border-goldLine/30 text-xs font-bold uppercase tracking-wider text-stoneMuted hover:text-paper hover:border-goldLine/60 transition">Cancel</button>
+        <button type="button" onclick="applySettings()" class="flex-1 h-10 rounded-[3px] bg-ochre text-ink text-xs font-extrabold uppercase tracking-wider hover:brightness-105 transition">Apply &amp; Start</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- END-OF-SESSION SUMMARY MODAL (No accidental backdrop wipe!) -->
+  <div id="summary-modal" class="hidden fixed inset-0 z-[100] modal-scrim overflow-y-auto p-4 md:p-8">
+    <div class="max-w-3xl mx-auto my-6 cardstock-panel rounded p-6 sm:p-8 border-ochre/40">
+      <div class="text-center mb-6 pb-5 border-b border-goldLine/20">
+        <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-ochre mb-1">Session Report</p>
+        <h2 id="summary-title" class="font-serif text-4xl font-black mb-1">Session Complete</h2>
+        <p id="summary-subtitle" class="text-sm text-stoneMuted"></p>
+        <div class="mt-4 inline-flex items-center gap-5 px-5 py-2.5 rounded bg-charcoal border border-goldLine/25 font-mono">
+          <div><span class="text-[11px] text-stoneMuted block">SCORE</span><strong id="summary-score" class="text-xl text-ochre">0/0</strong></div>
+          <div class="w-px h-7 bg-goldLine/25"></div>
+          <div><span class="text-[11px] text-stoneMuted block">ACCURACY</span><strong id="summary-accuracy" class="text-xl text-paper">0%</strong></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="bg-charcoal/90 rounded p-4 border border-goldLine/20">
+          <h4 class="font-mono text-[11px] font-bold uppercase tracking-widest text-ochre mb-3">Topic Accuracy</h4>
+          <div id="summary-topics" class="space-y-2.5"></div>
+        </div>
+        <div class="bg-charcoal/90 rounded p-5 border border-goldLine/20 flex flex-col items-center justify-center text-center gap-3.5">
+          <p id="summary-mistake-text" class="text-sm text-paper/85 leading-relaxed"></p>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button id="retry-mistakes-btn" onclick="retryMistakes()" class="hidden h-9 px-4 rounded-[3px] bg-vermilion text-white font-extrabold text-xs uppercase tracking-wider hover:brightness-110">Practice My Mistakes</button>
+            <button id="toggle-review-btn" onclick="toggleDetailedReview()" class="hidden h-9 px-4 rounded-[3px] border border-ochre/45 text-ochre font-bold text-xs uppercase tracking-wider hover:bg-ochre/10">View Explanations</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="detailed-review" class="hidden space-y-3 mb-6 border-t border-goldLine/20 pt-5"></div>
+
+      <div class="flex justify-center gap-3">
+        <button onclick="closeSummaryAndRestart()" class="h-11 px-7 rounded-[3px] bg-ochre text-ink font-extrabold text-xs uppercase tracking-wider hover:brightness-105">Start New Session</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPTIONAL GEMINI 3.5 FLASH-LITE SETTINGS MODAL -->
+  <div id="api-modal" class="hidden fixed inset-0 z-[100] modal-scrim items-center justify-center p-4" onclick="if(event.target===this)toggleApiModal()">
+    <div class="cardstock-panel rounded max-w-md w-full p-6 space-y-4">
+      <div class="flex justify-between items-center border-b border-goldLine/20 pb-3">
+        <div>
+          <h3 class="font-serif text-xl font-bold text-paper">Gemini 3.5 Flash-Lite AI</h3>
+          <p class="font-mono text-[10.5px] text-ochre mt-0.5">Model: gemini-3.5-flash-lite</p>
+        </div>
+        <button onclick="toggleApiModal()" class="bar-chip px-2.5"><span class="material-symbols-outlined text-base">close</span></button>
+      </div>
+      <p class="text-xs text-stoneMuted leading-relaxed">
+        The app works fully offline without a key. Add a free Google AI Studio key to power live <strong class="text-paper/90">Gemini 3.5 Flash-Lite</strong> coaching, Arena mistake breakdowns, custom learning paths, and real-world scenarios.
+      </p>
+      <input id="gemini-api-key" type="password" placeholder="AIza... (stored only in your browser)"
+        class="w-full h-10 px-3.5 rounded-[3px] bg-charcoal border border-goldLine/30 text-sm text-paper focus:outline-none focus:border-ochre" />
+      <p id="api-test-status" class="hidden text-xs font-mono"></p>
+      <div class="flex gap-2 pt-1">
+        <button onclick="clearApiKey()" class="h-10 px-3 rounded-[3px] border border-goldLine/30 text-xs font-bold uppercase text-stoneMuted hover:text-paper">Clear</button>
+        <button onclick="testGeminiKey()" id="api-test-btn" class="h-10 px-3.5 rounded-[3px] border border-ochre/45 text-ochre text-xs font-bold uppercase hover:bg-ochre/10">Test Key</button>
+        <button onclick="saveApiKey()" class="flex-1 h-10 rounded-[3px] bg-ochre text-ink text-xs font-extrabold uppercase">Save Key</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- External 5,245-question bank (create questions.js next to index.html; falls back cleanly to 12 sample Qs if absent) -->
+  <script src="questions.js"></script>
+  <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+  <script>
+    // =========================================================================
+    // BUILT-IN FALLBACK QUESTIONS (Automatically replaced when questions.js loads)
+    // =========================================================================
+    const fallbackSampleQuestions = [
+      { q: "The supervisor let us ______ early because of the snowstorm.", options: ["to leave", "leaving", "leave", "left"], correct: 2, category: "Gerunds vs. Infinitives", explanation: "Causative verb 'let' is followed by object + bare infinitive (base verb without 'to'): 'let us leave'." },
+      { q: "He is ______ European citizen.", options: ["an", "the", "a", "no article"], correct: 2, category: "Articles", explanation: "'European' starts with a consonant sound /j/ (like 'you'), so we use 'a', not 'an'. Articles follow sound, not spelling." },
+      { q: "She is ______ honest leader.", options: ["a", "the", "an", "no article"], correct: 2, category: "Articles", explanation: "The 'h' in 'honest' is silent, so it starts with a vowel sound → use 'an'." },
+      { q: "______ breakfast she cooked was delicious.", options: ["A", "An", "The", "No article"], correct: 2, category: "Articles", explanation: "Meals normally take no article, but 'she cooked' specifies which breakfast → use 'The'." },
+      { q: "______ King of the United Kingdom lives in London.", options: ["A", "An", "No article", "The"], correct: 3, category: "Articles", explanation: "Unique official titles referring to a specific office take the definite article 'The'." },
+      { q: "The cold weather made the pipes ______ overnight.", options: ["bursting", "burst", "to burst", "bursted"], correct: 1, category: "Causatives", explanation: "Active causative 'make + object + base verb' takes the bare infinitive 'burst' (irregular: burst–burst–burst)." },
+      { q: "We should get the terms of the deal ______ in writing.", options: ["put", "to put", "putting", "puts"], correct: 0, category: "Causatives", explanation: "Passive causative 'get + thing + past participle' → 'get the terms put in writing'." },
+      { q: "If I ______ you, I would accept the internship immediately.", options: ["was", "am", "were", "will be"], correct: 2, category: "Conditionals", explanation: "Second Conditional advice uses subjunctive 'were' for all subjects: 'If I were you...'." },
+      { q: "By the time we reached the station, the train ______.", options: ["left", "has left", "had left", "was leaving"], correct: 2, category: "Past Perfect", explanation: "The earlier of two completed past events uses Past Perfect: 'had left'." },
+      { q: "She is interested ______ product design and analytics.", options: ["on", "at", "in", "for"], correct: 2, category: "Prepositions", explanation: "Fixed collocation: always 'interested in'." },
+      { q: "Neither the manager nor the analysts ______ available today.", options: ["is", "are", "was", "has been"], correct: 1, category: "Subject-Verb Agreement", explanation: "With 'neither...nor', the verb agrees with the nearest subject ('analysts' = plural → 'are')." },
+      { q: "Please turn ______ before leaving the studio.", options: ["off it", "it off", "off them", "them to off"], correct: 1, category: "Phrasal Verbs", explanation: "Pronoun objects must sit between the verb and particle in separable phrasal verbs: 'turn it off'." }
+    ];
+
+    const questionBank = (typeof questions !== 'undefined' && Array.isArray(questions) && questions.length > 0)
+      ? questions
+      : fallbackSampleQuestions;
+
+    const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+
+    const tierNames = [
+      'Tier I • Core Foundations',
+      'Tier II • Building Blocks',
+      'Tier III • Modifiers & Articles',
+      'Tier IV • Simple Tenses & Agreement',
+      'Tier V • Continuous & Perfect Core',
+      'Tier VI • Complex Time & Connectors',
+      'Tier VII • Conditionals & Voice',
+      'Tier VIII • Advanced Mastery'
+    ];
+
+    const defaultTopics = [
+      { id:1, title:'Parts of Speech', desc:'The 8 building blocks of English', row:0, def:'Parts of speech classify every word by its grammatical role: nouns, pronouns, verbs, adjectives, adverbs, prepositions, conjunctions, and interjections.', rules:['Context decides role: "run" can be a verb (I run) or noun (a morning run).','Adjectives modify nouns; adverbs modify verbs and adjectives.'], ex:['The quick brown fox jumps smoothly over the wall.','She speaks clearly during technical interviews.'], mistakes:[['He walked quick.','He walked quickly.','Modify verbs with adverbs (-ly).']], drill:[['She speaks English _____ (fluent).','fluently'],['He is an _____ person (honest/honestly).','honest']] },
+      { id:2, title:'Nouns & Pronouns', desc:'Names & replacements without repetition', row:1, def:'Nouns name people, places, things, or ideas; pronouns replace them cleanly as subjects (I, he, she) or objects (me, him, her).', rules:['Uncountable nouns (information, advice, furniture) never take -s.','Use subject pronouns before verbs and object pronouns after verbs/prepositions.'], ex:['She gave him clear feedback.','The information is actionable.'], mistakes:[['The informations are useful.','The information is useful.','Information is uncountable.']], drill:[['_____ gave the notes to me. (She/Her)','She'],['That laptop is _____. (my/mine)','mine']] },
+      { id:3, title:'Verbs & Tenses Intro', desc:'Actions & the 12 English time frames', row:1, def:'Verbs express actions or states across 3 times (Past, Present, Future) × 4 aspects (Simple, Continuous, Perfect, Perfect Continuous).', rules:['Third-person singular takes -s/-es in Simple Present.','Never combine Present Perfect with finished past markers like "yesterday".'], ex:['She ships products every quarter.','We launched v2 yesterday.'], mistakes:[['I have seen him yesterday.','I saw him yesterday.','Specific past times require Simple Past.']], drill:[['She _____ (teach) every evening.','teaches'],['I _____ (finish) it yesterday.','finished']] },
+      { id:4, title:'Adjectives', desc:'Describing & comparing nouns', row:2, def:'Adjectives describe qualities and compare nouns using comparatives (-er / more) and superlatives (-est / most).', rules:['Order: Opinion → Size → Age → Color → Material.','Never double-compare ("more taller").'], ex:['A clean, fast mobile interface.','This query is faster than the previous one.'], mistakes:[['She is more smarter.','She is smarter.','Do not mix "more" with "-er".']], drill:[['This is the _____ (good) draft.','best']] },
+      { id:5, title:'Adverbs', desc:'How, when, where & how often', row:2, def:'Adverbs modify verbs, adjectives, or whole sentences. Irregular adverbs include fast, hard, and well.', rules:['Frequency adverbs (always, rarely) sit before the main verb, after "be".','Use "well" (adverb), not "good" (adjective), after action verbs.'], ex:['She answered the case study well.','He always tests edge cases.'], mistakes:[['He did good on the test.','He did well on the test.','Use adverb "well" for actions.']], drill:[['She drove _____ (careful).','carefully']] },
+      { id:6, title:'Articles & Determiners', desc:'A, an, the & quantity markers', row:2, def:'Articles signal specificity based on pronunciation sound (a/an) and shared context (the).', rules:['Use "a" before consonant sounds (a university); "an" before vowel sounds (an hour).','Use "the" when both speaker and listener know the exact item.'], ex:['He is a European founder.','The dashboard she built saved hours.'], mistakes:[['She is a honest lead.','She is an honest lead.','Silent "h" starts with a vowel sound.']], drill:[['She is _____ engineer. (a/an)','an'],['_____ sun rises in the east.','The']] },
+      { id:7, title:'Simple Present', desc:'Habits, facts & schedules', row:3, def:'Describes general truths, routines, and fixed schedules using base verb (+s/es for he/she/it).', rules:['Questions/negatives use do/does + base verb (no extra -s).'], ex:['Water boils at 100°C.','Does she manage the product roadmap?'], mistakes:[['Does he plays cricket?','Does he play cricket?','Use base verb after does.']], drill:[['He _____ (not/eat) sugar.','doesn\'t eat']] },
+      { id:8, title:'Simple Past', desc:'Completed past events', row:3, def:'Used for actions finished at a definite past time (yesterday, in 2024, last week).', rules:['Questions/negatives use did + base verb (Did you go? Not Did you went?).'], ex:['We tested the prototype with 10 students yesterday.'], mistakes:[['Did you went there?','Did you go there?','Always use base verb after did.']], drill:[['They _____ (go) to Chennai.','went']] },
+      { id:9, title:'Simple Future', desc:'Will vs. be going to', row:3, def:'"Will" handles spontaneous decisions & promises; "be going to" expresses existing plans & evidence-based predictions.', rules:['Never insert "to" after "will".'], ex:['I will send the PRD tonight.','We are going to deploy on Sunday.'], mistakes:[['I will to call you.','I will call you.','No "to" after modal will.']], drill:[['Look at those clouds — it _____ (rain).','is going to rain']] },
+      { id:10, title:'Subject-Verb Agreement', desc:'Matching subject & verb number', row:3, def:'Singular subjects require singular verbs; plural subjects take plural verbs.', rules:['Indefinite pronouns (everyone, each, nobody) are singular.','With either/or & neither/nor, match the closest subject.'], ex:['Each of the features has clear metrics.','Neither the PM nor the engineers were late.'], mistakes:[['Everyone have a phone.','Everyone has a phone.','Everyone is singular.']], drill:[['The news _____ (is/are) encouraging.','is']] },
+      { id:11, title:'Present Continuous', desc:'Happening right now & near plans', row:4, def:'Formed with am/is/are + verb-ing for live ongoing actions or confirmed arrangements.', rules:['Avoid continuous with stative verbs (know, believe, own).'], ex:['Users are completing the quiz faster now.'], mistakes:[['I am knowing the rule.','I know the rule.','Know is a stative verb.']], drill:[['They _____ (build) v2 right now.','are building']] },
+      { id:12, title:'Past Continuous', desc:'Ongoing past & interruptions', row:4, def:'Was/were + verb-ing describes background actions interrupted by a Simple Past event.', rules:['Longer background action = Past Continuous; sudden event = Simple Past.'], ex:['I was debugging when the power went out.'], mistakes:[['They was waiting.','They were waiting.','Plural takes were.']], drill:[['She _____ (read) when I called.','was reading']] },
+      { id:13, title:'Future Continuous', desc:'In progress at a future moment', row:4, def:'Will be + verb-ing shows an action underway at a specific future time.', rules:['Polite inquiry about plans: "Will you be joining us?"'], ex:['This time tomorrow, we will be presenting our demo.'], mistakes:[['I will be work late.','I will be working late.','Requires verb-ing.']], drill:[['At 5 PM, I _____ (travel).','will be traveling']] },
+      { id:14, title:'Present Perfect', desc:'Past events linked to now', row:4, def:'Have/has + past participle bridges past experience or actions with present impact.', rules:['Use "for" + duration (for 3 years), "since" + start point (since 2023).'], ex:['She has shipped three mobile prototypes.'], mistakes:[['He has went home.','He has gone home.','Past participle is gone.']], drill:[['I _____ (live) here since 2020.','have lived']] },
+      { id:15, title:'Past Perfect', desc:'The earlier of two past events', row:4, def:'Had + past participle marks which past event completed first.', rules:['Use Past Perfect only for the earlier event; Simple Past for the later one.'], ex:['By the time we arrived, the session had started.'], mistakes:[['I had knew it.','I had known it.','Past participle is known.']], drill:[['They _____ (leave) before I called.','had left']] },
+      { id:16, title:'Future Perfect', desc:'Completed before a future deadline', row:5, def:'Will have + past participle expresses completion before a future milestone.', rules:['Pairs naturally with "by Monday", "by 2027".'], ex:['By Monday night, I will have deployed both apps.'], mistakes:[['She will has finished.','She will have finished.','Always "will have".']], drill:[['By Friday, we _____ (finish).','will have finished']] },
+      { id:17, title:'Present Perfect Continuous', desc:'Duration up to right now', row:5, def:'Have/has been + verb-ing highlights how long an ongoing activity has lasted.', rules:['Use for duration/effort; use Present Perfect for completed count.'], ex:['I have been teaching English for three years.'], mistakes:[['I have been knowing him.','I have known him.','Know is stative.']], drill:[['It _____ (rain) since morning.','has been raining']] },
+      { id:18, title:'Past Perfect Continuous', desc:'Duration before a past event', row:5, def:'Had been + verb-ing highlights ongoing effort prior to a past moment.', rules:['Explains visible past causes (tired, muddy, exhausted).'], ex:['He had been coding for 6 hours before taking a break.'], mistakes:[['She had being waiting.','She had been waiting.','Use "been", not "being".']], drill:[['They _____ (wait) for an hour before it started.','had been waiting']] },
+      { id:19, title:'Future Perfect Continuous', desc:'Duration up to a future point', row:5, def:'Will have been + verb-ing highlights total duration at a future date.', rules:['Time anchor + duration: "By June, ... for 2 years."'], ex:['By next year, she will have been leading the team for five years.'], mistakes:[['Will have been work.','Will have been working.','Requires verb-ing.']], drill:[['By 6 PM, I _____ (study) for 4 hours.','will have been studying']] },
+      { id:20, title:'Prepositions', desc:'At, on, in, to & collocations', row:5, def:'Prepositions connect nouns to time, place, direction, and fixed expressions.', rules:['Time: at 5 PM, on Monday, in November.','Fixed pairs: good at, interested in, depend on.'], ex:['The demo is at 3 PM on Monday in Bengaluru.'], mistakes:[['She is good in SQL.','She is good at SQL.','Fixed phrase: good at.']], drill:[['Born _____ March 15th. (in/on/at)','on']] },
+      { id:21, title:'Conjunctions', desc:'Connecting clauses cleanly', row:5, def:'Coordinating (FANBOYS), subordinating (because, although), and correlative (neither...nor) conjunctions build logical flow.', rules:['Never combine "although" and "but" in the same sentence.'], ex:['Although traffic was heavy, we arrived on time.'], mistakes:[['Although it rained, but we went.','Although it rained, we went.','Use only one contrast marker.']], drill:[['Neither Tea _____ Coffee. (or/nor)','nor']] },
+      { id:22, title:'Zero Conditional', desc:'Facts: If + present, present', row:6, def:'Expresses universal truths and cause-effect rules that always hold.', rules:['No "will" in either clause.'], ex:['If users hit a login wall, bounce rate rises.'], mistakes:[['If you heat ice, it will melt.','If you heat ice, it melts.','General truths stay in present.']], drill:[['If you _____ (freeze) water, it turns to ice.','freeze']] },
+      { id:23, title:'First Conditional', desc:'Real future: If + present, will', row:6, def:'Describes realistic future scenarios and their likely outcomes.', rules:['Never place "will" inside the if-clause.'], ex:['If we remove the API wall, recruiters will test the app.'], mistakes:[['If it will rain, I stay home.','If it rains, I will stay home.','Present in if-clause, will in result.']], drill:[['If you study, you _____ (pass).','will pass']] },
+      { id:24, title:'Second Conditional', desc:'Unreal present: If + past, would', row:6, def:'Imaginary or unlikely present/future hypotheses and advice.', rules:['Use "were" for all subjects in formal English (If I were you).'], ex:['If we partnered with local cafes, retention would double.'], mistakes:[['If I would have time...','If I had time...','Past simple in if-clause.']], drill:[['If I _____ (be) you, I would ship it.','were']] },
+      { id:25, title:'Third Conditional', desc:'Unreal past: If + had + PP, would have', row:6, def:'Reflects on past events that did not happen and their alternate outcomes.', rules:['Never put "would have" in the if-clause.'], ex:['If we had tested earlier, we would have caught that bug.'], mistakes:[['If I would have known...','If I had known...','Past perfect in if-clause.']], drill:[['If she _____ (know), she would have helped.','had known']] },
+      { id:26, title:'Mixed Conditionals', desc:'Linking past choices to present results', row:6, def:'Combines a past unreal condition with a present result (If + had PP, would + base).', rules:['Check the time marker ("now" vs "yesterday") to choose the result tense.'], ex:['If I had taken that course earlier, I would be fluent now.'], mistakes:[['If I studied then, I would know now.','If I had studied then, I would know now.','Past condition uses had + PP.']], drill:[['If he _____ (save) money, he would own a car now.','had saved']] },
+      { id:27, title:'Passive Voice', desc:'Focusing on action & outcome', row:6, def:'Be + past participle highlights the receiver/result rather than who performed the action.', rules:['Only transitive verbs (with objects) can become passive.'], ex:['The dashboard was built to track daily wastage.'], mistakes:[['The code was wrote cleanly.','The code was written cleanly.','Use past participle "written".']], drill:[['The report _____ (write) yesterday.','was written']] },
+      { id:28, title:'Reported Speech', desc:'Backshifting indirect quotes', row:6, def:'Reports what someone said by shifting tense back (present → past, will → would) and using statement word order.', rules:['Use "told + person" or "said to + person" (never "said me").'], ex:['She asked where the nearest cafe was.'], mistakes:[['He said me he was busy.','He told me he was busy.','Tell takes a direct object.']], drill:[['"I will help," he said → He said he _____ help.','would']] },
+      { id:29, title:'Modal Verbs', desc:'Can, could, must, should, might', row:7, def:'Auxiliaries expressing ability, permission, obligation, advice, or possibility.', rules:['Always followed by bare base verb (no "to", no "-s").'], ex:['You must validate assumptions with real users.'], mistakes:[['She can to speak Tamil.','She can speak Tamil.','No "to" after modals.']], drill:[['You _____ wear a helmet (law). (must/might)','must']] },
+      { id:30, title:'Gerunds vs Infinitives', desc:'Verb+ing vs to+verb patterns', row:7, def:'Certain verbs lock onto gerunds (enjoy, avoid, finish) while others require infinitives (decide, plan, promise).', rules:['Stop + ing = quit habit; stop + to = pause in order to do something.','Causative let/make take bare infinitive (let us leave).'], ex:['She enjoys prototyping apps.','We decided to launch v2.'], mistakes:[['I enjoy to read.','I enjoy reading.','Enjoy always takes gerund.']], drill:[['She decided _____ (apply) today.','to apply']] },
+      { id:31, title:'Relative Clauses', desc:'Who, which, that, whose, where', row:7, def:'Adds essential (defining, no commas) or extra (non-defining, commas) detail about nouns.', rules:['Never use "that" inside a comma-separated non-defining clause.'], ex:['Chennai, which has 12+ major colleges, is our launch market.'], mistakes:[['The mentor which helped me...','The mentor who helped me...','Use who for people.']], drill:[['The founder _____ built this is here. (who/which)','who']] },
+      { id:32, title:'Question Formation', desc:'Direct, tag & polite indirect questions', row:7, def:'Direct questions invert auxiliary + subject; indirect questions keep statement order.', rules:['"Could you tell me where the station is?" (not "where is the station?").'], ex:['You tested this on mobile, didn\'t you?'], mistakes:[['Can you tell me what time is it?','Can you tell me what time it is?','Indirect questions keep SV order.']], drill:[['She lives here, _____ she?','doesn\'t']] },
+      { id:33, title:'Negation', desc:'Clean negatives without double traps', row:7, def:'Standard English uses one negative per clause (do/does/did + not, never, hardly).', rules:['Hardly/barely/rarely are already negative—do not add "not".'], ex:['I hardly ever miss a practice streak.'], mistakes:[['I don\'t know nothing.','I don\'t know anything.','Avoid double negatives.']], drill:[['There is _____ milk left. (no/not)','no']] },
+      { id:34, title:'Sentence Structure', desc:'Simple, compound & complex flow', row:7, def:'English follows Subject–Verb–Object order and joins clauses with coordinators or subordinators.', rules:['A dependent clause ("Because it rained.") cannot stand alone as a sentence.'], ex:['Because mobile users scrolled too much, we made the Next bar sticky.'], mistakes:[['I like very much chess.','I like chess very much.','Keep object right after verb.']], drill:[['"She designed it, and he coded it." (Simple/Compound)','Compound']] },
+      { id:35, title:'Phrasal Verbs', desc:'Verb + particle meaning shifts', row:7, def:'Verb + preposition/adverb combinations that create idiomatic meanings (figure out, look up, give up).', rules:['Pronoun objects go in the middle of separable phrasal verbs: "turn it off".'], ex:['We ran into a real bottleneck and figured it out.'], mistakes:[['Please turn off it.','Please turn it off.','Pronoun goes between verb and particle.']], drill:[['Looking forward _____ meeting you. (to/for)','to']] }
+    ];
+
+    // =========================================================================
+    // APP STATE, STORAGE & UTILITIES
+    // =========================================================================
+    let activeTopics = [...defaultTopics];
+    let currentLesson = null;
+    let isSpeakingTTS = false;
+    let apiKey = localStorage.getItem('em_gemini_key') || '';
+    let arenaBooted = false;
+
+    let completedLessons = new Set();
+    try {
+      completedLessons = new Set(JSON.parse(localStorage.getItem('em_completed_lessons') || '[]'));
+    } catch {
+      completedLessons = new Set();
+    }
+
+    // Cross-session Smart-Shuffle persistence (compact FNV-1a question hashes)
+    function qKey(qObj) {
+      const s = `${qObj.q}|${qObj.category || ''}`;
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(36);
+    }
+
+    let seenQuestionKeys = new Set();
+    try {
+      seenQuestionKeys = new Set(JSON.parse(localStorage.getItem('em_seen_qs') || '[]'));
+    } catch {
+      seenQuestionKeys = new Set();
+    }
+
+    function persistSeenKeys() {
+      try {
+        localStorage.setItem('em_seen_qs', JSON.stringify([...seenQuestionKeys]));
+      } catch {
+        // Gracefully ignore storage quota / private-mode errors
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    function updateApiIndicators() {
+      document.getElementById('api-dot').classList.toggle('hidden', !apiKey);
+      const sub = document.getElementById('tutor-mode-sub');
+      if (sub) {
+        sub.textContent = apiKey
+          ? `Live AI active • ${GEMINI_MODEL}`
+          : `Offline Coach • Add ${GEMINI_MODEL} key in Settings for live AI`;
+      }
+    }
+
+    function showView(name) {
+      if (name !== 'lesson') stopTTS();
+      if (name !== 'test') clearArenaTimers();
+
+      document.querySelectorAll('.view-screen').forEach(el => el.classList.remove('active'));
+      document.getElementById(name + '-screen').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      if (name === 'gateway') updateGatewayStats();
+      if (name === 'learn') {
+        updateTrailProgress();
+        renderPyramid(activeTopics);
+      }
+      if (name === 'test') {
+        if (!arenaBooted) {
+          arenaBooted = true;
+          initTopicDropdown();
+          initGame();
+        } else if (game.diff === 'hard' && !game.mistakeMode && game.secs > 0 && !game.answered.every(Boolean)) {
+          startTimer();
+        }
+      }
+    }
+
+    function updateGatewayStats() {
+      const uniqueTopics = new Set(questionBank.map(q => q.category || 'General')).size;
+      document.getElementById('gateway-bank-badge').textContent = `${questionBank.length.toLocaleString()} Questions • ${uniqueTopics} Topics`;
+      document.getElementById('gateway-progress-pill').textContent = `TRAIL: ${completedLessons.size}/35 MASTERED`;
+    }
+
+    // =========================================================================
+    // GEMINI 3.5 FLASH-LITE API CLIENT (Spec-Compliant)
+    // =========================================================================
+    function toggleApiModal() {
+      const m = document.getElementById('api-modal');
+      const willOpen = m.classList.contains('hidden');
+      m.classList.toggle('hidden', !willOpen);
+      m.classList.toggle('flex', willOpen);
+      if (willOpen) {
+        document.getElementById('gemini-api-key').value = apiKey;
+        document.getElementById('api-test-status').classList.add('hidden');
+      }
+    }
+
+    function saveApiKey() {
+      apiKey = document.getElementById('gemini-api-key').value.trim();
+      localStorage.setItem('em_gemini_key', apiKey);
+      updateApiIndicators();
+      toggleApiModal();
+      showToast(apiKey ? `Saved! Live ${GEMINI_MODEL} enabled.` : 'Switched to Offline Mode');
+    }
+
+    function clearApiKey() {
+      apiKey = '';
+      localStorage.removeItem('em_gemini_key');
+      document.getElementById('gemini-api-key').value = '';
+      updateApiIndicators();
+      toggleApiModal();
+      showToast('Running in Offline Mode');
+    }
+
+    async function callGeminiOptional(prompt, maxTokens = 600, overrideKey = null) {
+      const keyToUse = overrideKey ?? apiKey;
+      if (!keyToUse) return null;
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(keyToUse)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: prompt }] }],
+              generationConfig: {
+                maxOutputTokens: maxTokens,
+                thinkingConfig: { thinkingLevel: 'minimal' }
+              }
+            })
+          }
+        );
+        if (!res.ok) return null;
+        const data = await res.json();
+        const parts = data.candidates?.[0]?.content?.parts || [];
+        const text = parts.filter(p => p.text && !p.thought).map(p => p.text).join('').trim();
+        return text || null;
+      } catch {
+        return null;
+      }
+    }
+
+    async function testGeminiKey() {
+      const keyVal = document.getElementById('gemini-api-key').value.trim();
+      const statusEl = document.getElementById('api-test-status');
+      const btn = document.getElementById('api-test-btn');
+      statusEl.classList.remove('hidden');
+
+      if (!keyVal) {
+        statusEl.className = 'text-xs font-mono text-[#FF8577]';
+        statusEl.textContent = '✗ Paste a Google AI Studio key first.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Testing...';
+      statusEl.className = 'text-xs font-mono text-stoneMuted';
+      statusEl.textContent = `Calling ${GEMINI_MODEL}...`;
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(keyVal)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: 'Reply with only: OK' }] }],
+              generationConfig: { maxOutputTokens: 16, thinkingConfig: { thinkingLevel: 'minimal' } }
+            })
+          }
+        );
+        if (res.ok) {
+          statusEl.className = 'text-xs font-mono text-[#5CE09C]';
+          statusEl.textContent = `✓ Connected! ${GEMINI_MODEL} responded cleanly.`;
+        } else {
+          const err = await res.json().catch(() => ({}));
+          statusEl.className = 'text-xs font-mono text-[#FF8577]';
+          statusEl.textContent = `✗ HTTP ${res.status}: ${err.error?.message || 'Key rejected or quota exceeded'}`;
+        }
+      } catch {
+        statusEl.className = 'text-xs font-mono text-[#FF8577]';
+        statusEl.textContent = '✗ Network error reaching Google API.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Test Key';
+      }
+    }
+
+    // =========================================================================
+    // THE TRAIL: PYRAMID, CUSTOM PATH (AI + OFFLINE) & STANDALONE LESSON PAGE
+    // =========================================================================
+    function updateTrailProgress() {
+      const count = completedLessons.size;
+      const pct = Math.round((count / defaultTopics.length) * 100);
+      document.getElementById('trail-mastery-sub').textContent = `${count} / ${defaultTopics.length} Topics Mastered`;
+      document.getElementById('trail-progress-pct').textContent = `${pct}%`;
+      document.getElementById('trail-progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderPyramid(topics) {
+      const wrap = document.getElementById('pyramid-rows');
+      if (!topics.length) {
+        wrap.innerHTML = `<div class="cardstock-panel rounded p-10 text-center text-sm text-stoneMuted">No topics match your filter. <button onclick="resetDefaultPyramid()" class="text-ochre underline ml-1">Show all 35 topics</button></div>`;
+        return;
+      }
+
+      const rows = {};
+      topics.forEach(t => { (rows[t.row] = rows[t.row] || []).push(t); });
+
+      wrap.innerHTML = Object.keys(rows).sort((a, b) => a - b).map(r => `
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-center gap-3">
+            <span class="h-px flex-1 max-w-[100px] bg-goldLine/20"></span>
+            <span class="font-mono text-[10.5px] uppercase tracking-[0.2em] text-stoneMuted">${tierNames[r] || 'Custom Focus Tier'}</span>
+            <span class="h-px flex-1 max-w-[100px] bg-goldLine/20"></span>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3">
+            ${rows[r].map(t => {
+              const done = completedLessons.has(t.id);
+              return `
+                <button onclick="openLesson(${t.id})"
+                  class="w-full sm:w-[190px] text-left p-3.5 rounded-[3px] cardstock-panel hover:border-ochre/80 hover:-translate-y-0.5 transition group ${done ? 'border-sage/55' : ''}">
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="w-6 h-6 rounded-[2px] ${done ? 'bg-sage text-paper' : 'bg-ochre text-ink'} font-mono font-extrabold text-[11px] flex items-center justify-center shrink-0">
+                      ${done ? '✓' : String(t.id).padStart(2, '0')}
+                    </span>
+                    <span class="material-symbols-outlined text-[15px] text-stoneMuted group-hover:text-ochre transition">arrow_forward</span>
+                  </div>
+                  <p class="font-bold text-[13px] text-paper group-hover:text-ochre leading-snug mb-1">${escapeHtml(t.title)}</p>
+                  <p class="text-[11px] text-stoneMuted line-clamp-2 leading-relaxed">${escapeHtml(t.desc)}</p>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterTrailSearch(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) { renderPyramid(activeTopics); return; }
+      const filtered = defaultTopics.filter(t =>
+        (t.title + ' ' + t.desc + ' ' + t.def).toLowerCase().includes(q)
+      );
+      renderPyramid(filtered);
+    }
+
+    async function generateCustomPath() {
+      const rawGoal = document.getElementById('ai-prompt-input').value.trim();
+      if (!rawGoal) return showToast('Enter a learning goal first');
+
+      const btn = document.getElementById('gen-path-btn');
+      btn.disabled = true;
+      btn.textContent = apiKey ? 'AI Curating...' : 'Building...';
+
+      let pickedIds = null;
+      let usedAI = false;
+
+      // Use Gemini 3.5 Flash-Lite when API key is configured
+      if (apiKey) {
+        const catalog = defaultTopics.map(t => `${t.id}: ${t.title}`).join('\n');
+        const aiResp = await callGeminiOptional(
+          `From the 35 English grammar topics below, pick the best 8 to 12 topic IDs ordered from foundational to advanced for this learner goal: "${rawGoal}".\nReply ONLY with a JSON array of numbers (e.g. [6,7,10,14,20,27,29,32]). No explanation.\n\n${catalog}`,
+          120
+        );
+        if (aiResp) {
+          const match = aiResp.match(/\[[\s\S]*?\]/);
+          if (match) {
+            try {
+              const parsed = JSON.parse(match[0]);
+              const cleanIds = [...new Set(parsed.map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= defaultTopics.length))];
+              if (cleanIds.length >= 3) {
+                pickedIds = cleanIds;
+                usedAI = true;
+              }
+            } catch { /* Fall back cleanly to offline matcher */ }
+          }
+        }
+      }
+
+      // Instant offline curation fallback
+      if (!pickedIds) {
+        const q = rawGoal.toLowerCase();
+        const keywordMap = {
+          interview: [1,6,7,8,10,14,20,27,28,29,32,34],
+          business: [6,7,10,14,20,21,23,27,29,30,32,34],
+          email: [6,7,8,9,20,21,27,29,32,34],
+          ielts: [4,5,6,10,14,15,21,24,25,26,27,31,34],
+          school: [1,2,3,4,5,6,7,8,9,10,11,12,20,21],
+          speak: [3,6,7,8,9,11,14,20,29,32,35],
+          travel: [3,6,7,8,9,20,29,32,35]
+        };
+        for (const [k, ids] of Object.entries(keywordMap)) {
+          if (q.includes(k)) { pickedIds = ids; break; }
+        }
+        if (!pickedIds) {
+          const matched = defaultTopics.filter(t => (t.title + ' ' + t.desc + ' ' + t.def).toLowerCase().includes(q));
+          pickedIds = (matched.length >= 3 ? matched : defaultTopics.slice(0, 10)).map(t => t.id);
+        }
+      }
+
+      const topicById = new Map(defaultTopics.map(t => [t.id, t]));
+      const finalSet = pickedIds
+        .map(id => topicById.get(id))
+        .filter(Boolean)
+        .map((t, i) => ({ ...t, row: Math.floor(i / 4) }));
+
+      activeTopics = finalSet;
+      document.getElementById('trail-search').value = '';
+      renderPyramid(activeTopics);
+      btn.disabled = false;
+      btn.textContent = 'Generate Path';
+      showToast(usedAI
+        ? `AI Path via ${GEMINI_MODEL} (${finalSet.length} topics)!`
+        : `Curated ${finalSet.length}-topic learning path!`);
+    }
+
+    function resetDefaultPyramid() {
+      activeTopics = [...defaultTopics];
+      document.getElementById('ai-prompt-input').value = '';
+      document.getElementById('trail-search').value = '';
+      renderPyramid(activeTopics);
+      showToast('Restored all 35 topics');
+    }
+
+    function openLesson(id) {
+      currentLesson = defaultTopics.find(t => t.id === id);
+      if (!currentLesson) return;
+
+      document.getElementById('lesson-counter-pill').textContent = `${String(currentLesson.id).padStart(2, '0')} / ${defaultTopics.length}`;
+      document.getElementById('lesson-tier-badge').textContent = `${tierNames[currentLesson.row] || 'LESSON'} • #${String(currentLesson.id).padStart(2, '0')}`;
+      document.getElementById('lesson-title').textContent = currentLesson.title;
+      document.getElementById('lesson-desc').textContent = currentLesson.desc;
+      document.getElementById('scenario-out').classList.add('hidden');
+      document.getElementById('scenario-input').value = '';
+
+      updateMasteredButton();
+      document.getElementById('lesson-prev-btn').disabled = currentLesson.id <= 1;
+      document.getElementById('lesson-prev-btn').style.opacity = currentLesson.id <= 1 ? '0.4' : '1';
+      document.getElementById('lesson-next-btn').disabled = currentLesson.id >= defaultTopics.length;
+      document.getElementById('lesson-next-btn').style.opacity = currentLesson.id >= defaultTopics.length ? '0.4' : '1';
+
+      const tabs = [['def', 'Overview'], ['rules', 'Core Rules'], ['ex', 'Examples'], ['mistakes', 'Common Traps'], ['drill', 'Interactive Drill']];
+      document.getElementById('lesson-tabs').innerHTML = tabs.map(([k, lbl], i) => `
+        <button onclick="renderLessonTab('${k}', this)"
+          class="px-3.5 py-2 rounded-[3px] text-xs font-extrabold uppercase tracking-wider transition ${i === 0 ? 'bg-ink text-paper shadow-sm' : 'bg-ink/[0.08] text-ink hover:bg-ink/15'}">${lbl}</button>
+      `).join('');
+
+      renderLessonTab('def');
+      showView('lesson');
+    }
+
+    function stepLesson(delta) {
+      if (!currentLesson) return;
+      const nextId = currentLesson.id + delta;
+      if (nextId >= 1 && nextId <= defaultTopics.length) openLesson(nextId);
+    }
+
+    function closeLessonPage() {
+      stopTTS();
+      showView('learn');
+    }
+
+    function updateMasteredButton() {
+      if (!currentLesson) return;
+      const done = completedLessons.has(currentLesson.id);
+      const btn = document.getElementById('mastered-btn');
+      document.getElementById('mastered-label').textContent = done ? 'Mastered' : 'Mark Complete';
+      btn.style.borderColor = done ? '#2F9E66' : '';
+      btn.style.color = done ? '#5CE09C' : '';
+    }
+
+    function toggleLessonMastered() {
+      if (!currentLesson) return;
+      if (completedLessons.has(currentLesson.id)) {
+        completedLessons.delete(currentLesson.id);
+        showToast('Marked as in progress');
+      } else {
+        completedLessons.add(currentLesson.id);
+        showToast(`Mastered: ${currentLesson.title}!`);
+      }
+      localStorage.setItem('em_completed_lessons', JSON.stringify([...completedLessons]));
+      updateMasteredButton();
+    }
+
+    // FIX #2: Smart meaningful-word matching (with exact multi-word priority)
+    function drillCurrentLessonInArena() {
+      if (!currentLesson) return;
+      arenaBooted = true;
+      initTopicDropdown();
+
+      const stop = new Set(['simple', 'zero', 'first', 'second', 'third', 'mixed', 'parts', 'vs', 'and', 'the', 'intro', 'formation', 'structure']);
+      const words = currentLesson.title
+        .toLowerCase()
+        .split(/[^a-z]+/)
+        .filter(w => w.length > 3 && !stop.has(w));
+
+      const stemMatch = (catLower, w) => {
+        const stem = w.replace(/s$/, '');
+        return catLower.includes(w) || (stem.length > 3 && catLower.includes(stem));
+      };
+
+      // Priority 1: categories matching ALL meaningful words (e.g. "Past Perfect" -> "Past Perfect")
+      let matchingCats = words.length
+        ? topicState.all.filter(c => words.every(w => stemMatch(c.toLowerCase(), w)))
+        : [];
+
+      // Priority 2: categories matching ANY meaningful word (e.g. "Zero Conditional" -> "Conditionals")
+      if (!matchingCats.length && words.length) {
+        matchingCats = topicState.all.filter(c => words.some(w => stemMatch(c.toLowerCase(), w)));
+      }
+
+      if (matchingCats.length) {
+        topicState.selected = matchingCats;
+        renderTopics();
+        initGame();
+        showView('test');
+        showToast(`Drilling: ${matchingCats.join(', ')}`);
+      } else {
+        topicState.selected = [];
+        renderTopics();
+        initGame();
+        showView('test');
+        showToast('No exact category match yet — opening full Arena mix');
+      }
+    }
+
+    function renderLessonTab(tab, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll('button').forEach(b => {
+          b.className = 'px-3.5 py-2 rounded-[3px] text-xs font-extrabold uppercase tracking-wider transition bg-ink/[0.08] text-ink hover:bg-ink/15';
+        });
+        btn.className = 'px-3.5 py-2 rounded-[3px] text-xs font-extrabold uppercase tracking-wider transition bg-ink text-paper shadow-sm';
+      }
+      const b = document.getElementById('lesson-body');
+      const l = currentLesson;
+      if (tab === 'def') {
+        b.innerHTML = `
+          <p class="text-lg sm:text-xl leading-relaxed font-semibold text-ink/90">${escapeHtml(l.def)}</p>
+          <div class="p-4 rounded-[3px] bg-ochreTape/30 border-l-4 border-ink text-sm text-ink/85">
+            <strong class="uppercase text-[11px] tracking-wider block mb-1">Quick Highlight</strong>
+            ${escapeHtml(l.rules[0])}
+          </div>`;
+      } else if (tab === 'rules') {
+        b.innerHTML = l.rules.map((r, i) => `
+          <div class="p-4 rounded-[3px] bg-white/75 border-l-4 border-ink flex gap-3.5 items-start">
+            <span class="font-mono font-bold text-kraft text-sm">0${i + 1}</span>
+            <p class="text-sm sm:text-base font-medium text-ink">${escapeHtml(r)}</p>
+          </div>`).join('');
+      } else if (tab === 'ex') {
+        b.innerHTML = l.ex.map(e => `
+          <div class="p-4 rounded-[3px] bg-white/80 border border-ink/10 font-serif text-lg sm:text-xl text-ink">
+            “${escapeHtml(e)}”
+          </div>`).join('');
+      } else if (tab === 'mistakes') {
+        b.innerHTML = l.mistakes.map(([w, c, why]) => `
+          <div class="p-4 rounded-[3px] bg-white/85 border border-ink/12 space-y-2 text-sm">
+            <p class="text-[#B83224] font-bold">✗ ${escapeHtml(w)}</p>
+            <p class="text-[#1D7247] font-bold">✓ ${escapeHtml(c)}</p>
+            <p class="text-ink/70 text-xs pt-1 border-t border-ink/10">${escapeHtml(why)}</p>
+          </div>`).join('');
+      } else {
+        b.innerHTML = l.drill.map(([q], i) => `
+          <div class="p-4 rounded-[3px] bg-white/85 border border-ink/12 space-y-2.5">
+            <p class="font-bold text-sm sm:text-base text-ink">${i + 1}. ${escapeHtml(q)}</p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="dr-${i}" type="text" placeholder="Type your answer..."
+                class="flex-1 h-9 px-3 rounded-[3px] border border-ink/25 text-sm bg-white text-ink focus:outline-none focus:border-ink"
+                onkeydown="if(event.key==='Enter')checkDrill(${i})">
+              <button onclick="checkDrill(${i})" class="h-9 px-4 rounded-[3px] bg-ink text-paper font-extrabold text-xs uppercase tracking-wider">Check</button>
+            </div>
+            <p id="dr-res-${i}" class="text-xs font-bold hidden"></p>
+          </div>`).join('');
+      }
+    }
+
+    function normalizeAnswer(str) {
+      return String(str).trim().toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ');
+    }
+
+    function checkDrill(i) {
+      if (!currentLesson || !currentLesson.drill[i]) return;
+      const expected = currentLesson.drill[i][1];
+      const val = normalizeAnswer(document.getElementById('dr-' + i).value);
+      const out = document.getElementById('dr-res-' + i);
+      out.classList.remove('hidden');
+      if (val === normalizeAnswer(expected)) {
+        out.className = 'text-xs font-bold text-[#1D7247]';
+        out.textContent = '✓ Spot on!';
+      } else {
+        out.className = 'text-xs font-bold text-[#B83224]';
+        out.textContent = `✗ Expected: "${expected}"`;
+      }
+    }
+
+    function stopTTS() {
+      window.speechSynthesis?.cancel();
+      isSpeakingTTS = false;
+      const lbl = document.getElementById('listen-label');
+      if (lbl) lbl.textContent = 'Listen';
+    }
+
+    function speakCurrentLesson() {
+      if (!window.speechSynthesis) return showToast('Speech not supported in this browser');
+      if (isSpeakingTTS) return stopTTS();
+      const u = new SpeechSynthesisUtterance(document.getElementById('lesson-body').innerText);
+      u.rate = 0.94;
+      u.onend = () => stopTTS();
+      isSpeakingTTS = true;
+      document.getElementById('listen-label').textContent = 'Stop';
+      window.speechSynthesis.speak(u);
+    }
+
+    async function runScenario() {
+      const sc = document.getElementById('scenario-input').value.trim();
+      if (!sc || !currentLesson) return;
+      const out = document.getElementById('scenario-out');
+      out.classList.remove('hidden');
+      out.innerHTML = `<p class="text-xs text-ink/60 font-mono">Generating scenario${apiKey ? ` with ${GEMINI_MODEL}` : ''}...</p>`;
+
+      const aiText = await callGeminiOptional(
+        `Topic: ${currentLesson.title}. Real-world scenario: ${sc}. Give 1 short multiple-choice sentence with options A-D and explain the correct choice in 2 crisp lines.`,
+        350
+      );
+      if (aiText) {
+        out.innerHTML = `<p class="text-[11px] font-mono font-extrabold uppercase text-kraft mb-1.5">Live Scenario • ${GEMINI_MODEL}</p><div class="text-sm whitespace-pre-line leading-relaxed">${escapeHtml(aiText)}</div>`;
+      } else {
+        out.innerHTML = `
+          <p class="text-[11px] font-mono font-extrabold uppercase text-kraft mb-1.5">Applied Scenario — ${escapeHtml(sc)}</p>
+          <p class="text-sm font-bold mb-2">Applying <em>${escapeHtml(currentLesson.title)}</em> in "${escapeHtml(sc)}":</p>
+          <p class="text-sm bg-paper p-3 rounded-[3px] border border-ink/10 mb-2">Model pattern: <strong>${escapeHtml(currentLesson.ex[0])}</strong></p>
+          <p class="text-xs text-ink/70">Rule reminder: ${escapeHtml(currentLesson.rules[0])}</p>`;
+      }
+    }
+
+    // =========================================================================
+    // GRAMMAR COACH DRAWER + ARENA WRONG-ANSWER BRIDGE
+    // =========================================================================
+    let timerPausedByCoach = false;
+
+    function toggleTutor(forceOpen = null) {
+      const ov = document.getElementById('tutor-overlay');
+      const open = forceOpen !== null ? forceOpen : ov.classList.contains('hidden');
+      ov.classList.toggle('hidden', !open);
+      ov.classList.toggle('flex', open);
+
+      if (open) {
+        // Pause Hard Mode timer cleanly if opened from The Arena
+        if (document.getElementById('test-screen').classList.contains('active') && game.diff === 'hard' && !game.mistakeMode && game.timer) {
+          clearInterval(game.timer);
+          game.timer = null;
+          timerPausedByCoach = true;
+        }
+        setTimeout(() => document.getElementById('tutor-input').focus(), 60);
+      } else if (timerPausedByCoach) {
+        if (document.getElementById('test-screen').classList.contains('active') && game.diff === 'hard' && !game.mistakeMode && game.secs > 0 && !game.answered.every(Boolean)) {
+          startTimer();
+        }
+        timerPausedByCoach = false;
+      }
+    }
+
+    // FIX #7A: Direct Arena → Grammar Coach bridge on wrong answers
+    async function askCoachAboutCurrent() {
+      const q = game.list[game.idx];
+      if (!q) return;
+      const pickedIdx = game.answers[game.idx];
+      const pickedText = pickedIdx != null ? q.options[pickedIdx] : '(none)';
+      const correctText = q.options[q.correct];
+
+      toggleTutor(true);
+      const box = document.getElementById('tutor-messages');
+      box.innerHTML += `
+        <div class="p-3 rounded bg-ochre/20 border border-ochre/35 ml-6 text-paper text-xs space-y-1">
+          <p class="font-mono text-[10px] uppercase text-ochre font-bold">Arena Question • ${escapeHtml(q.category)}</p>
+          <p class="font-semibold">${escapeHtml(q.q)}</p>
+          <p class="text-[#FF8577]">My pick: "${escapeHtml(pickedText)}"</p>
+          <p class="text-[#5CE09C]">Correct: "${escapeHtml(correctText)}"</p>
+        </div>`;
+
+      const loadingId = 'coach-load-' + Date.now();
+      box.innerHTML += `<div id="${loadingId}" class="p-3 rounded bg-charcoal border border-goldLine/20 mr-6 text-stoneMuted font-mono text-xs">Analyzing your mistake...</div>`;
+      box.scrollTop = box.scrollHeight;
+
+      const prompt = `A student answered an English grammar question wrong.\nCategory: ${q.category}\nQuestion: "${q.q}"\nStudent picked: "${pickedText}"\nCorrect answer: "${correctText}"\nExplain in 3 short, friendly bullet points: (1) why "${pickedText}" doesn't fit, (2) why "${correctText}" is correct, and (3) one quick memory trick with a fresh example.`;
+      let reply = await callGeminiOptional(prompt, 420);
+
+      const loadEl = document.getElementById(loadingId);
+      if (reply) {
+        reply = `<span class="font-mono text-[10px] uppercase text-ochre block mb-1">${GEMINI_MODEL}</span>` + escapeHtml(reply).replace(/\n/g, '<br>');
+      } else {
+        const catWords = (q.category || '').toLowerCase().split(/[^a-z]+/).filter(w => w.length > 3);
+        const lessonMatch = defaultTopics.find(t => catWords.some(w => t.title.toLowerCase().includes(w.replace(/s$/, ''))));
+        reply = `
+          <strong class="text-ochre block mb-1">Why "${escapeHtml(correctText)}" beats "${escapeHtml(pickedText)}":</strong>
+          <p class="mb-2">${escapeHtml(q.explanation || 'Check the grammar rule for this structure.')}</p>
+          ${lessonMatch ? `<p class="text-xs text-stoneMuted border-t border-goldLine/20 pt-2"><strong>Rule Memory Hook (${escapeHtml(lessonMatch.title)}):</strong> ${escapeHtml(lessonMatch.rules[0])}<br><em>Example:</em> "${escapeHtml(lessonMatch.ex[0])}"</p>` : ''}`;
+      }
+      if (loadEl) {
+        loadEl.className = 'p-3 rounded bg-charcoal border border-goldLine/20 mr-6 text-paper/90 leading-relaxed text-xs';
+        loadEl.innerHTML = reply;
+      }
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendTutorMessage() {
+      const inp = document.getElementById('tutor-input');
+      const msg = inp.value.trim();
+      if (!msg) return;
+      inp.value = '';
+      const box = document.getElementById('tutor-messages');
+      box.innerHTML += `<div class="p-3 rounded bg-ochre/20 border border-ochre/35 ml-8 text-paper">${escapeHtml(msg)}</div>`;
+      box.scrollTop = box.scrollHeight;
+
+      let reply = await callGeminiOptional(`You are a concise, clear English grammar coach. Answer in 2-3 short lines with 1 example: ${msg}`, 350);
+      if (reply) {
+        reply = `<span class="font-mono text-[10px] uppercase text-ochre block mb-1">${GEMINI_MODEL}</span>` + escapeHtml(reply).replace(/\n/g, '<br>');
+      } else {
+        const lower = msg.toLowerCase();
+        const match = defaultTopics.find(t =>
+          t.title.toLowerCase().split(/[\s&]+/).some(w => w.length > 3 && lower.includes(w))
+        );
+        reply = match
+          ? `<strong class="text-ochre">${escapeHtml(match.title)}:</strong> ${escapeHtml(match.def)}<br><br><em class="text-paper/80">Example:</em> "${escapeHtml(match.ex[0])}"<br><span class="text-stoneMuted text-xs">Tip: ${escapeHtml(match.mistakes[0][2])}</span>`
+          : `Good question! Check two things first: (1) Does the verb agree with the subject and time marker? (2) Search a matching card on <strong class="text-ochre">The Trail</strong> to review its rules and common traps. Or add a free <strong class="text-paper">${GEMINI_MODEL}</strong> key in Settings for live open-ended coaching.`;
+      }
+      box.innerHTML += `<div class="p-3 rounded bg-charcoal border border-goldLine/20 mr-6 text-paper/90 leading-relaxed">${reply}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // =========================================================================
+    // STANDALONE SPEAKING EXCHANGE STUDIO (WebRTC — Race Condition Fixed!)
+    // =========================================================================
+    const speakingPrompts = [
+      'Describe a project or challenge you finished recently using Simple Past.',
+      'Explain your dream career in 60 seconds using First & Second Conditionals.',
+      'Teach your partner how to make your favorite meal using clear sequence words.',
+      'Debate: Is remote work better than office work? Use at least 2 modal verbs (should, might).'
+    ];
+    let promptIdx = 0, vcPeer = null, vcConn = null, vcCall = null, vcStream = null, myPeerId = '';
+    let micEnabled = true, camEnabled = true;
+
+    function nextSpeakingPrompt() {
+      promptIdx = (promptIdx + 1) % speakingPrompts.length;
+      document.getElementById('vc-prompt').textContent = `"${speakingPrompts[promptIdx]}"`;
+    }
+
+    async function openSpeakingPage(prefillRoom = '') {
+      showView('video');
+      if (prefillRoom) document.getElementById('vc-room-id').value = prefillRoom;
+      micEnabled = true; camEnabled = true;
+      updateMediaButtons();
+
+      try {
+        vcStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        document.getElementById('vc-local-video').srcObject = vcStream;
+        document.getElementById('vc-cam-off-badge').classList.add('hidden');
+      } catch {
+        showToast('Camera/mic blocked — text chat still works!');
+      }
+
+      if (!window.Peer) {
+        document.getElementById('vc-my-id').textContent = 'Offline (PeerJS unavailable)';
+        document.getElementById('vc-status').textContent = 'OFFLINE';
+        return;
+      }
+
+      if (!vcPeer) {
+        myPeerId = '';
+        document.getElementById('vc-my-id').textContent = 'Generating...';
+        document.getElementById('vc-status').textContent = 'INITIALIZING...';
+        vcPeer = new Peer();
+        vcPeer.on('open', id => {
+          myPeerId = id;
+          document.getElementById('vc-my-id').textContent = id;
+          document.getElementById('vc-status').textContent = 'READY';
+
+          // FIX #5: Guide user cleanly once peer signaling is ready for ?room= links
+          const prefilled = document.getElementById('vc-room-id').value.trim();
+          if (prefilled) {
+            showToast('Partner Room ID loaded — click Connect to join!');
+            const cBtn = document.getElementById('vc-connect-btn');
+            cBtn.classList.remove('pulse-cta');
+            void cBtn.offsetWidth;
+            cBtn.classList.add('pulse-cta');
+          }
+        });
+        vcPeer.on('call', call => { call.answer(vcStream || undefined); handleCall(call); });
+        vcPeer.on('connection', conn => { vcConn = conn; wireConn(conn); });
+      }
+    }
+
+    function closeSpeakingPage() {
+      disconnectVideoChat();
+      if (vcStream) { vcStream.getTracks().forEach(t => t.stop()); vcStream = null; }
+      if (vcPeer) { vcPeer.destroy(); vcPeer = null; myPeerId = ''; }
+      document.getElementById('vc-local-video').srcObject = null;
+      document.getElementById('vc-my-id').textContent = 'Generating...';
+      showView('learn');
+    }
+
+    function toggleMic() {
+      if (!vcStream) return showToast('No microphone stream active');
+      micEnabled = !micEnabled;
+      vcStream.getAudioTracks().forEach(t => t.enabled = micEnabled);
+      updateMediaButtons();
+    }
+
+    function toggleCam() {
+      if (!vcStream) return showToast('No camera stream active');
+      camEnabled = !camEnabled;
+      vcStream.getVideoTracks().forEach(t => t.enabled = camEnabled);
+      document.getElementById('vc-cam-off-badge').classList.toggle('hidden', camEnabled);
+      updateMediaButtons();
+    }
+
+    function updateMediaButtons() {
+      document.getElementById('vc-mic-icon').textContent = micEnabled ? 'mic' : 'mic_off';
+      document.getElementById('vc-mic-text').textContent = micEnabled ? 'Mic On' : 'Muted';
+      document.getElementById('vc-mic-btn').style.borderColor = micEnabled ? '' : '#D44836';
+      document.getElementById('vc-cam-icon').textContent = camEnabled ? 'videocam' : 'videocam_off';
+      document.getElementById('vc-cam-text').textContent = camEnabled ? 'Cam On' : 'Cam Off';
+      document.getElementById('vc-cam-btn').style.borderColor = camEnabled ? '' : '#D44836';
+    }
+
+    function connectVideoChat() {
+      const id = document.getElementById('vc-room-id').value.trim();
+      if (!myPeerId || !vcPeer) return showToast('Initializing peer connection — try again in 2 seconds');
+      if (!id) return showToast('Enter a valid Partner Room ID first');
+      if (id === myPeerId) return showToast('That is your own Room ID — paste your partner’s ID');
+      document.getElementById('vc-status').textContent = 'CONNECTING...';
+      vcConn = vcPeer.connect(id); wireConn(vcConn);
+      if (vcStream) handleCall(vcPeer.call(id, vcStream));
+    }
+
+    function handleCall(call) {
+      vcCall = call;
+      call.on('stream', s => {
+        const rv = document.getElementById('vc-remote-video');
+        rv.srcObject = s; rv.classList.remove('hidden');
+        document.getElementById('vc-waiting').classList.add('hidden');
+        document.getElementById('vc-status').textContent = 'CONNECTED';
+      });
+      call.on('close', () => disconnectVideoChat());
+    }
+
+    function wireConn(conn) {
+      conn.on('open', () => {
+        document.getElementById('vc-status').textContent = 'CONNECTED';
+        addVCMsg('System', 'Partner connected! Try the speaking prompt above.');
+      });
+      conn.on('data', d => { if (d?.msg) addVCMsg('Partner', d.msg); });
+      conn.on('close', () => addVCMsg('System', 'Partner disconnected.'));
+    }
+
+    function disconnectVideoChat() {
+      vcCall?.close(); vcConn?.close(); vcCall = null; vcConn = null;
+      const rv = document.getElementById('vc-remote-video');
+      rv.srcObject = null; rv.classList.add('hidden');
+      document.getElementById('vc-waiting').classList.remove('hidden');
+      document.getElementById('vc-status').textContent = myPeerId ? 'READY' : 'OFFLINE';
+    }
+
+    function sendVCMessage() {
+      const inp = document.getElementById('vc-chat-input');
+      const msg = inp.value.trim();
+      if (!msg) return;
+      vcConn?.send({ msg });
+      addVCMsg('You', msg);
+      inp.value = '';
+    }
+
+    function addVCMsg(who, text) {
+      const c = document.getElementById('vc-chat-messages');
+      c.innerHTML += `<div class="p-2.5 rounded bg-charcoal border border-goldLine/15"><span class="text-ochre font-bold">${escapeHtml(who)}:</span> <span class="text-paper/90">${escapeHtml(text)}</span></div>`;
+      c.scrollTop = c.scrollHeight;
+    }
+
+    function copyInviteLink() {
+      if (!myPeerId) return showToast('Still generating your Room ID...');
+      const url = `${location.origin}${location.pathname}?room=${myPeerId}`;
+      navigator.clipboard.writeText(url).then(
+        () => showToast('Invite link copied! Share with a study partner.'),
+        () => showToast(`Your Room ID: ${myPeerId}`)
+      );
+    }
+
+    // =========================================================================
+    // THE ARENA: CROSS-SESSION SMART-SHUFFLE QUIZ ENGINE
+    // =========================================================================
+    let game = {
+      idx: 0, list: [], lives: 3, correct: 0, wrong: 0, total: 30,
+      answered: [], answers: [], diff: 'medium', secs: 300,
+      timer: null, endTimeout: null, mistakeMode: false
+    };
+    let settings = { total: 30, diff: 'medium' };
+    let draftSettings = { ...settings };
+    let timerPausedBySettings = false;
+    let topicState = { all: [], selected: [], counts: {} };
+
+    const shuffleArr = a => {
+      const x = [...a];
+      for (let i = x.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [x[i], x[j]] = [x[j], x[i]];
+      }
+      return x;
+    };
+
+    function clearArenaTimers() {
+      clearInterval(game.timer);
+      game.timer = null;
+      clearTimeout(game.endTimeout);
+      game.endTimeout = null;
+    }
+
+    function leaveArena() {
+      clearArenaTimers();
+      showView('gateway');
+    }
+
+    function getAvailablePoolCount() {
+      if (!topicState.selected.length) return questionBank.length;
+      return topicState.selected.reduce((sum, cat) => sum + (topicState.counts[cat] || 0), 0);
+    }
+
+    // FIX #6: Cross-session Smart-Shuffle using em_seen_qs in localStorage
+    function smartDealFromPool(pool, count) {
+      let unseen = pool.filter(q => !seenQuestionKeys.has(qKey(q)));
+      let seen = pool.filter(q => seenQuestionKeys.has(qKey(q)));
+
+      if (unseen.length === 0 && pool.length > 0) {
+        // Learner completed every question in this pool — reset this pool cleanly for a fresh cycle
+        pool.forEach(q => seenQuestionKeys.delete(qKey(q)));
+        persistSeenKeys();
+        showToast('Full question pool completed — starting a fresh zero-repeat cycle!');
+        return shuffleArr(pool).slice(0, Math.min(count, pool.length));
+      }
+
+      const target = Math.min(count, pool.length);
+      const picked = shuffleArr(unseen).slice(0, target);
+      if (picked.length < target) {
+        picked.push(...shuffleArr(seen).slice(0, target - picked.length));
+      }
+      return picked;
+    }
+
+    function initGame(customList = null) {
+      clearArenaTimers();
+      timerPausedBySettings = false;
+      timerPausedByCoach = false;
+
+      const pool = customList || (topicState.selected.length
+        ? questionBank.filter(q => topicState.selected.includes(q.category))
+        : questionBank);
+
+      if (!pool.length) {
+        showToast('No questions available for the selected filter.');
+        return;
+      }
+
+      game.mistakeMode = !!customList;
+      document.getElementById('mistake-mode-banner').classList.toggle('hidden', !game.mistakeMode);
+
+      game.list = customList ? shuffleArr(customList) : smartDealFromPool(pool, settings.total);
+      game.total = game.list.length;
+      game.idx = 0; game.correct = 0; game.wrong = 0;
+      game.answered = new Array(game.total).fill(false);
+      game.answers = new Array(game.total).fill(null);
+      game.diff = settings.diff;
+      game.lives = (game.diff === 'easy' || game.mistakeMode) ? Infinity : 3;
+
+      const tb = document.getElementById('timer-box');
+      if (game.diff === 'hard' && !game.mistakeMode) {
+        game.secs = 300;
+        tb.classList.remove('hidden');
+        startTimer();
+      } else {
+        tb.classList.add('hidden');
+      }
+
+      renderLives();
+      renderQuestion();
+    }
+
+    function restartCurrentSet() {
+      if (!game.list.length) return initGame();
+      clearArenaTimers();
+      timerPausedBySettings = false;
+      game.idx = 0; game.correct = 0; game.wrong = 0;
+      game.answered = new Array(game.total).fill(false);
+      game.answers = new Array(game.total).fill(null);
+      game.lives = (game.diff === 'easy' || game.mistakeMode) ? Infinity : 3;
+      if (game.diff === 'hard' && !game.mistakeMode) {
+        game.secs = 300;
+        startTimer();
+      }
+      renderLives();
+      renderQuestion();
+      showToast('Restarted this exact set from Question 01');
+    }
+
+    function startTimer() {
+      clearInterval(game.timer);
+      const tb = document.getElementById('timer-box');
+      const renderT = () => {
+        const m = String(Math.floor(game.secs / 60)).padStart(2, '0');
+        const s = String(game.secs % 60).padStart(2, '0');
+        tb.textContent = `${m}:${s}`;
+        tb.style.color = game.secs <= 30 ? '#FF7868' : '';
+      };
+      renderT();
+      game.timer = setInterval(() => {
+        game.secs--;
+        renderT();
+        if (game.secs <= 0) {
+          clearInterval(game.timer);
+          game.timer = null;
+          openSummary(false, 'Time expired on Hard Mode!');
+        }
+      }, 1000);
+    }
+
+    function renderQuestion() {
+      const q = game.list[game.idx];
+      if (!q) return;
+
+      document.getElementById('question-number').textContent = `QUESTION ${String(game.idx + 1).padStart(2, '0')}`;
+      const formattedQ = escapeHtml(q.q).replace(/_{3,}/g, '<span class="inline-block min-w-[105px] border-b-[3.5px] border-ink mx-1.5 translate-y-[-2px]">&nbsp;</span>');
+      document.getElementById('question-text').innerHTML = formattedQ;
+      document.getElementById('question-category').textContent = q.category || 'General';
+
+      document.getElementById('progress-bar').style.width = `${((game.idx + 1) / game.total) * 100}%`;
+      document.getElementById('progress-display').textContent = `${game.idx + 1}/${game.total}`;
+      document.getElementById('correct-display').textContent = game.correct;
+      document.getElementById('wrong-display').textContent = game.wrong;
+
+      const prevBtn = document.getElementById('prev-btn');
+      prevBtn.disabled = game.idx === 0;
+      prevBtn.style.opacity = game.idx === 0 ? '0.4' : '1';
+      document.getElementById('next-btn-label').textContent =
+        (game.idx === game.total - 1 && game.answered.every(Boolean)) ? 'Results' : 'Next';
+
+      const stripClasses = ['strip-a', 'strip-b', 'strip-c', 'strip-d'];
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      const done = game.answered[game.idx];
+      const picked = game.answers[game.idx];
+
+      document.getElementById('options-grid').innerHTML = q.options.map((opt, i) => {
+        let wrapState = '';
+        let sealHtml = '';
+        if (done) {
+          wrapState = 'opt-locked ';
+          if (i === q.correct) {
+            wrapState += 'is-correct';
+            sealHtml = `<span class="opt-seal bg-sage text-white">✓</span>`;
+          } else if (i === picked) {
+            wrapState += 'is-wrong';
+            sealHtml = `<span class="opt-seal bg-vermilion text-white">✗</span>`;
+          } else {
+            wrapState += 'is-dimmed';
+          }
+        }
+
+        const styleIdx = i % 4;
+        const lbl = letters[i] || String(i + 1);
+        let badgeHtml = '';
+        if (styleIdx === 0 || styleIdx === 3) {
+          badgeHtml = `<span class="font-extrabold text-[17px] w-5 text-center shrink-0">${lbl}</span><span class="opacity-35 font-normal">|</span>`;
+        } else if (styleIdx === 1) {
+          badgeHtml = `<span class="w-7 h-7 rounded-full bg-[#ECE2CA] text-[#1D1A16] font-extrabold text-[13px] flex items-center justify-center shrink-0 shadow-sm">${lbl}</span><span class="opacity-30 font-normal">|</span>`;
+        } else {
+          badgeHtml = `<span class="w-7 h-7 rounded-full bg-[#BFA988] text-[#1E1A15] font-extrabold text-[13px] flex items-center justify-center shrink-0 shadow-sm">${lbl}</span><span class="opacity-35 font-normal">|</span>`;
+        }
+
+        return `
+          <div class="opt-drop ${wrapState}">
+            <button onclick="selectAnswer(${i})" ${done ? 'disabled' : ''} class="opt-strip ${stripClasses[styleIdx]}">
+              ${badgeHtml}
+              <span class="flex-1">${escapeHtml(opt)}</span>
+              ${sealHtml}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      const fb = document.getElementById('inline-feedback');
+      if (done) {
+        const ok = picked === q.correct;
+        fb.className = `mt-5 p-4 rounded-[3px] border text-sm leading-relaxed cardstock-panel ${ok ? 'border-l-4 border-l-sage border-sage/40' : 'border-l-4 border-l-vermilion border-vermilion/45'}`;
+        fb.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <span class="font-extrabold ${ok ? 'text-[#5CE09C]' : 'text-[#FF8577]'} shrink-0">${ok ? '✓ Correct' : '✗ Incorrect'}</span>
+            <span class="text-goldLine/40">•</span>
+            <div class="text-paper/90 flex-1">
+              ${ok ? '' : `<strong class="text-paper">Answer: "${escapeHtml(q.options[q.correct])}"</strong> — `}
+              ${escapeHtml(q.explanation || 'Review the grammar rule for this question.')}
+              ${ok ? '' : `<div><button onclick="askCoachAboutCurrent()" class="mt-2 inline-flex items-center gap-1 text-xs font-mono font-bold text-ochre hover:underline">Still confused? Ask Grammar Coach →</button></div>`}
+            </div>
+          </div>`;
+      } else {
+        fb.className = 'hidden';
+      }
+    }
+
+    function selectAnswer(i) {
+      if (game.answered[game.idx]) return;
+      const q = game.list[game.idx];
+      if (!q || i >= q.options.length) return;
+
+      game.answered[game.idx] = true;
+      game.answers[game.idx] = i;
+
+      // Persist seen status across sessions for Smart-Shuffle
+      seenQuestionKeys.add(qKey(q));
+      persistSeenKeys();
+
+      if (i === q.correct) {
+        game.correct++;
+      } else {
+        game.wrong++;
+        if (game.lives !== Infinity) {
+          const lostHeartIndex = game.lives - 1;
+          game.lives--;
+          renderLives(lostHeartIndex);
+        }
+      }
+
+      renderQuestion();
+      clearTimeout(game.endTimeout);
+      if (game.lives <= 0) {
+        game.endTimeout = setTimeout(() => openSummary(false, 'All 3 lights went out — review your mistakes and jump back in!'), 700);
+        return;
+      }
+      if (game.answered.every(Boolean)) {
+        game.endTimeout = setTimeout(() => openSummary(true, 'You completed every question in this set!'), 700);
+      }
+    }
+
+    function renderLives(justLostIdx = -1) {
+      const hearts = document.querySelectorAll('#lives-box .heart-lamp');
+      const inf = document.getElementById('infinite-lives');
+
+      if (game.lives === Infinity) {
+        hearts.forEach(h => h.classList.add('hidden'));
+        inf.classList.remove('hidden');
+        return;
+      }
+
+      inf.classList.add('hidden');
+      hearts.forEach((h, idx) => {
+        h.classList.remove('hidden', 'lit', 'off', 'just-lost');
+        if (idx < game.lives) {
+          h.classList.add('lit');
+        } else {
+          h.classList.add('off');
+          if (idx === justLostIdx) {
+            void h.offsetWidth;
+            h.classList.add('just-lost');
+          }
+        }
+      });
+    }
+
+    function nextQuestion() {
+      if (game.idx < game.total - 1) {
+        game.idx++;
+        renderQuestion();
+      } else if (game.answered.every(Boolean)) {
+        openSummary(game.lives > 0, 'Session summary');
+      } else {
+        const firstUnanswered = game.answered.findIndex(a => !a);
+        if (firstUnanswered !== -1) {
+          game.idx = firstUnanswered;
+          renderQuestion();
+          showToast(`Jumped to unanswered Question ${firstUnanswered + 1}`);
+        }
+      }
+    }
+
+    function previousQuestion() {
+      if (game.idx > 0) {
+        game.idx--;
+        renderQuestion();
+      }
+    }
+
+    function shuffleQuestion() {
+      const remSlots = game.answered.map((a, i) => a ? -1 : i).filter(i => i !== -1);
+      if (!remSlots.length) return showToast('All questions already answered!');
+
+      if (game.mistakeMode) {
+        const remainingMistakes = shuffleArr(remSlots.map(slot => game.list[slot]));
+        remSlots.forEach((slot, k) => { game.list[slot] = remainingMistakes[k]; });
+        game.idx = remSlots[0];
+        renderQuestion();
+        return showToast('Shuffled remaining mistake questions!');
+      }
+
+      const answeredSet = new Set(game.list.filter((_, i) => game.answered[i]));
+      const basePool = (topicState.selected.length
+        ? questionBank.filter(q => topicState.selected.includes(q.category))
+        : questionBank).filter(q => !answeredSet.has(q));
+
+      // Prioritize cross-session unseen questions first
+      const unseen = shuffleArr(basePool.filter(q => !seenQuestionKeys.has(qKey(q))));
+      const seen = shuffleArr(basePool.filter(q => seenQuestionKeys.has(qKey(q))));
+      const freshPool = [...unseen, ...seen];
+
+      remSlots.forEach((slot, k) => {
+        if (freshPool[k]) game.list[slot] = freshPool[k];
+      });
+      game.idx = remSlots[0];
+      renderQuestion();
+      showToast('Smart-Shuffled remaining questions with zero repeats!');
+    }
+
+    // SUMMARY MODAL (Only exits via explicit action buttons!)
+    function openSummary(won, sub) {
+      if (!document.getElementById('test-screen').classList.contains('active')) return;
+      clearArenaTimers();
+
+      const answeredCount = game.answered.filter(Boolean).length;
+      const acc = answeredCount ? Math.round((game.correct / answeredCount) * 100) : 0;
+
+      const titleEl = document.getElementById('summary-title');
+      titleEl.textContent = won ? 'Session Complete!' : 'Out of Lives';
+      titleEl.className = `font-serif text-4xl font-black mb-1 ${won ? 'text-[#5CE09C]' : 'text-[#FF7868]'}`;
+      document.getElementById('summary-subtitle').textContent = sub;
+      document.getElementById('summary-score').textContent = `${game.correct} / ${answeredCount}`;
+      document.getElementById('summary-accuracy').textContent = `${acc}%`;
+
+      const stats = {};
+      const wrongItems = [];
+      game.list.forEach((q, idx) => {
+        if (!game.answered[idx]) return;
+        const cat = q.category || 'General';
+        const s = (stats[cat] = stats[cat] || { c: 0, t: 0 });
+        s.t++;
+        if (game.answers[idx] === q.correct) s.c++;
+        else wrongItems.push({ q, idx, picked: game.answers[idx] });
+      });
+
+      document.getElementById('summary-topics').innerHTML = Object.entries(stats).map(([cat, s]) => {
+        const pct = Math.round((s.c / s.t) * 100);
+        return `
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-paper/90 truncate pr-2">${escapeHtml(cat)}</span>
+              <span class="font-mono font-bold text-ochre shrink-0">${s.c}/${s.t} (${pct}%)</span>
+            </div>
+            <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
+              <div class="h-full ${pct >= 70 ? 'bg-sage' : 'bg-vermilion'} rounded-full" style="width:${pct}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('summary-mistake-text').textContent = wrongItems.length
+        ? `You missed ${wrongItems.length} question${wrongItems.length > 1 ? 's' : ''}. Drill them immediately while the rules are fresh.`
+        : 'Flawless run — zero mistakes across the entire set!';
+
+      document.getElementById('retry-mistakes-btn').classList.toggle('hidden', !wrongItems.length);
+      document.getElementById('toggle-review-btn').classList.toggle('hidden', !wrongItems.length);
+      document.getElementById('detailed-review').classList.add('hidden');
+      document.getElementById('detailed-review').innerHTML = wrongItems.map(({ q, idx, picked }) => `
+        <div class="p-4 rounded bg-charcoal border border-goldLine/20 text-xs space-y-1.5">
+          <div class="flex justify-between font-mono text-ochre font-bold"><span>${escapeHtml(q.category)}</span><span>Q${idx + 1}</span></div>
+          <p class="text-sm font-bold text-paper">${escapeHtml(q.q)}</p>
+          <p class="text-[#FF8577]">✗ Your answer: ${escapeHtml(q.options[picked])}</p>
+          <p class="text-[#5CE09C]">✓ Correct: ${escapeHtml(q.options[q.correct])}</p>
+          <p class="text-stoneMuted leading-relaxed">${escapeHtml(q.explanation || '')}</p>
+        </div>`).join('');
+
+      window._lastMistakes = wrongItems.map(w => w.q);
+      document.getElementById('summary-modal').classList.remove('hidden');
+    }
+
+    function retryMistakes() {
+      document.getElementById('summary-modal').classList.add('hidden');
+      if (window._lastMistakes?.length) initGame(window._lastMistakes);
+    }
+    function toggleDetailedReview() { document.getElementById('detailed-review').classList.toggle('hidden'); }
+    function closeSummaryAndRestart() {
+      document.getElementById('summary-modal').classList.add('hidden');
+      initGame();
+    }
+
+    // =========================================================================
+    // SETTINGS MODAL (Unlocked Count + Presets + Smart-Shuffle Status)
+    // =========================================================================
+    function updateSeenStatusLabel() {
+      const el = document.getElementById('settings-seen-status');
+      if (!el) return;
+      const seenInBank = questionBank.filter(q => seenQuestionKeys.has(qKey(q))).length;
+      el.textContent = `${seenInBank.toLocaleString()} / ${questionBank.length.toLocaleString()} seen across sessions`;
+    }
+
+    function resetSeenHistory() {
+      seenQuestionKeys.clear();
+      persistSeenKeys();
+      updateSeenStatusLabel();
+      showToast('Smart-Shuffle history cleared!');
+    }
+
+    function openSettings() {
+      if (game.diff === 'hard' && !game.mistakeMode && game.timer) {
+        clearInterval(game.timer);
+        game.timer = null;
+        timerPausedBySettings = true;
+      }
+
+      draftSettings = { ...settings };
+      const available = getAvailablePoolCount();
+      const inp = document.getElementById('q-count-input');
+      inp.max = Math.max(500, questionBank.length);
+      inp.value = draftSettings.total;
+
+      document.getElementById('settings-bank-max').textContent = `Available now: ${available.toLocaleString()} Qs`;
+      updateSettingsCountHint();
+      updateSeenStatusLabel();
+      paintDifficultyButtons(draftSettings.diff);
+
+      const modal = document.getElementById('settings-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSettings(resumeTimer = true) {
+      const modal = document.getElementById('settings-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (resumeTimer && timerPausedBySettings && game.diff === 'hard' && !game.mistakeMode && game.secs > 0 && !game.answered.every(Boolean)) {
+        startTimer();
+      }
+      timerPausedBySettings = false;
+    }
+
+    function updateSettingsCountHint() {
+      const hint = document.getElementById('settings-count-hint');
+      const val = parseInt(document.getElementById('q-count-input').value, 10) || 0;
+      const available = getAvailablePoolCount();
+
+      if (val < 1) {
+        hint.className = 'mt-2.5 text-[11px] leading-relaxed text-[#FF8577]';
+        hint.textContent = 'Enter at least 1 question.';
+      } else if (val <= available) {
+        hint.className = 'mt-2.5 text-[11px] leading-relaxed text-[#5CE09C]';
+        hint.textContent = `✓ Will deal ${val.toLocaleString()} unique questions from ${available.toLocaleString()} available.`;
+      } else {
+        hint.className = 'mt-2.5 text-[11px] leading-relaxed text-ochre';
+        hint.textContent = `⚠ Target saved as ${val.toLocaleString()}, but your current bank/filter only has ${available.toLocaleString()} Qs — this round will deal all ${available.toLocaleString()}. Add questions.js to load your full bank.`;
+      }
+    }
+
+    function adjustQuestionCount(d) {
+      const el = document.getElementById('q-count-input');
+      const maxAllowed = Math.max(500, questionBank.length);
+      const current = parseInt(el.value, 10) || 0;
+      el.value = Math.max(1, Math.min(maxAllowed, current + d));
+      updateSettingsCountHint();
+    }
+
+    function setQuestionPreset(val) {
+      const el = document.getElementById('q-count-input');
+      el.value = val === 'all' ? Math.max(1, getAvailablePoolCount()) : val;
+      updateSettingsCountHint();
+    }
+
+    function selectDraftDifficulty(mode) {
+      draftSettings.diff = mode;
+      paintDifficultyButtons(mode);
+    }
+
+    function paintDifficultyButtons(activeMode) {
+      ['easy', 'medium', 'hard'].forEach(k => {
+        const b = document.getElementById('mode-' + k);
+        b.classList.remove('active-easy', 'active-medium', 'active-hard');
+        if (k === activeMode) b.classList.add('active-' + k);
+      });
+    }
+
+    function applySettings() {
+      const raw = parseInt(document.getElementById('q-count-input').value, 10);
+      const maxAllowed = Math.max(500, questionBank.length);
+      settings.total = Math.max(1, Math.min(maxAllowed, Number.isFinite(raw) ? raw : 30));
+      settings.diff = draftSettings.diff;
+      closeSettings(false);
+      initGame();
+      const dealt = Math.min(settings.total, getAvailablePoolCount());
+      showToast(`Started: ${dealt} Qs • ${settings.diff.toUpperCase()} mode`);
+    }
+
+    // =========================================================================
+    // TOPIC FILTER DROPDOWN (Fast O(1) Counts + Clear UX Hint)
+    // =========================================================================
+    function initTopicDropdown() {
+      const counts = {};
+      for (let i = 0; i < questionBank.length; i++) {
+        const cat = questionBank[i].category || 'General';
+        questionBank[i].category = cat;
+        counts[cat] = (counts[cat] || 0) + 1;
+      }
+      topicState.counts = counts;
+      topicState.all = Object.keys(counts).sort();
+      renderTopics();
+    }
+
+    function renderTopics(searchTerm = '') {
+      const filter = searchTerm.trim().toLowerCase();
+      const visible = filter ? topicState.all.filter(t => t.toLowerCase().includes(filter)) : topicState.all;
+
+      document.getElementById('topic-options').innerHTML = visible.length
+        ? visible.map(t => {
+            const checked = topicState.selected.includes(t);
+            const count = topicState.counts[t] || 0;
+            const safeAttr = encodeURIComponent(t);
+            return `
+              <label class="flex items-center gap-2.5 px-2.5 py-1.5 text-xs cursor-pointer hover:bg-white/5 rounded-[3px]">
+                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTopic(decodeURIComponent('${safeAttr}'))" class="accent-[#EBB019] w-3.5 h-3.5" />
+                <span class="flex-1 truncate text-paper/90">${escapeHtml(t)}</span>
+                <span class="font-mono text-[11px] text-stoneMuted">${count.toLocaleString()}</span>
+              </label>`;
+          }).join('')
+        : `<p class="text-xs text-stoneMuted text-center py-3">No matching topics</p>`;
+
+      const cnt = topicState.selected.length;
+      const qn = getAvailablePoolCount();
+      // FIX #3: Clear, unmistakable status when no checkboxes are ticked
+      document.getElementById('topic-count').textContent = cnt
+        ? `Focused on ${cnt} topic${cnt > 1 ? 's' : ''} (${qn.toLocaleString()} Qs)`
+        : `No filter active — draws from all ${topicState.all.length} topics (${qn.toLocaleString()} Qs). Tick boxes above to focus.`;
+
+      document.getElementById('selected-topics-label').textContent =
+        cnt === 0 ? 'All Topics' : cnt === 1 ? topicState.selected[0] : `${cnt} Topics`;
+      document.getElementById('topic-btn').style.borderColor = cnt > 0 ? '#EBB019' : '';
+    }
+
+    function toggleTopic(t) {
+      const i = topicState.selected.indexOf(t);
+      i === -1 ? topicState.selected.push(t) : topicState.selected.splice(i, 1);
+      renderTopics(document.getElementById('topic-search-input')?.value || '');
+    }
+    function selectAllTopics() {
+      topicState.selected = [...topicState.all];
+      renderTopics(document.getElementById('topic-search-input')?.value || '');
+    }
+    function clearAllTopics() {
+      topicState.selected = [];
+      renderTopics(document.getElementById('topic-search-input')?.value || '');
+    }
+    function toggleTopicDropdown() {
+      const dd = document.getElementById('topic-dropdown');
+      dd.classList.toggle('hidden');
+      if (!dd.classList.contains('hidden')) {
+        document.getElementById('topic-search-input').focus();
+      }
+    }
+    function applyTopicFilter() {
+      document.getElementById('topic-dropdown').classList.add('hidden');
+      initGame();
+    }
+
+    document.addEventListener('click', e => {
+      const container = document.getElementById('topic-menu-container');
+      const dd = document.getElementById('topic-dropdown');
+      if (container && dd && !dd.classList.contains('hidden') && !container.contains(e.target)) {
+        dd.classList.add('hidden');
+      }
+    });
+
+    // Global Keyboard Shortcuts & ESC Dismiss
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.getElementById('topic-dropdown')?.classList.add('hidden');
+        if (!document.getElementById('settings-modal').classList.contains('hidden')) closeSettings();
+        if (!document.getElementById('api-modal').classList.contains('hidden')) toggleApiModal();
+        if (!document.getElementById('tutor-overlay').classList.contains('hidden')) toggleTutor(false);
+        return;
+      }
+
+      if (!document.getElementById('test-screen').classList.contains('active')) return;
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (!document.getElementById('settings-modal').classList.contains('hidden')) return;
+      if (!document.getElementById('summary-modal').classList.contains('hidden')) return;
+      if (!document.getElementById('topic-dropdown').classList.contains('hidden')) return;
+      if (!document.getElementById('tutor-overlay').classList.contains('hidden')) return;
+      if (e.key === 'Enter' && document.activeElement?.tagName === 'BUTTON') return;
+
+      const map = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+      const k = e.key.toLowerCase();
+      if (k in map) selectAnswer(map[k]);
+      else if (e.key === 'Enter' || e.key === 'ArrowRight') nextQuestion();
+      else if (e.key === 'ArrowLeft') previousQuestion();
+    });
+
+    // Boot
+    document.addEventListener('DOMContentLoaded', () => {
+      updateApiIndicators();
+      updateGatewayStats();
+      const room = new URLSearchParams(location.search).get('room');
+      if (room) openSpeakingPage(room);
+    });
+  </script>
+</body>
+</html>
